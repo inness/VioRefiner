@@ -1,0 +1,49 @@
+<mxfile host="Electron" agent="VioRefiner docs" version="24.7.17" type="device">
+  <diagram id="Use-Case" name="Use Case">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c2" value="VioRefiner — Use Case Diagram" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontFamily=Helvetica;fontSize=12;fontSize=16;" vertex="1" parent="1"><mxGeometry x="20" y="0" width="600" height="30" as="geometry"/></mxCell>
+        <mxCell id="c3" value="VioRefiner" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fillColor=none;spacingTop=6;fontFamily=Helvetica;fontSize=12;fontSize=14;" vertex="1" parent="1"><mxGeometry x="220" y="40" width="620" height="760" as="geometry"/></mxCell>
+        <mxCell id="c4" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="70" y="350" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="c5" value="«system»&lt;br/&gt;FFmpeg" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="960" y="330" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="c6" value="Import MP4 video" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="80" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c7" value="Preview video" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="155" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c8" value="Trim clip" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="230" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c9" value="Choose quality preset" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="305" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c10" value="Convert to AVIF" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="400" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c11" value="Cancel conversion" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="490" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c12" value="Open result /&lt;br/&gt;show in folder" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="565" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c13" value="Configure settings" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="640" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c14" value="Switch theme" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="270" y="715" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c15" value="Probe video metadata" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="155" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c16" value="Tune advanced options" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="305" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c17" value="Validate FFmpeg&lt;br/&gt;capabilities" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="370" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c18" value="Encode animated AVIF" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="450" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c19" value="Locate FFmpeg binary" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="640" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c20" value="Drag &amp;amp; drop file" style="ellipse;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="590" y="80" width="180" height="56" as="geometry"/></mxCell>
+        <mxCell id="c21" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c6"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c22" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c7"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c23" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c8"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c24" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c9"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c25" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c10"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c26" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c11"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c27" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c12"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c28" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c13"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c29" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c4" target="c14"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c30" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c5" target="c15"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c31" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c5" target="c17"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c32" value="" style="endArrow=none;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;" edge="1" parent="1" source="c5" target="c18"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c33" value="«include»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c6" target="c15"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c34" value="«include»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c10" target="c17"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c35" value="«include»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c10" target="c18"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c36" value="«extend»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c20" target="c6"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c37" value="«extend»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c16" target="c9"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c38" value="«extend»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c11" target="c10"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c39" value="«extend»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c19" target="c13"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="c40" value="«include»" style="endArrow=open;endFill=0;dashed=1;html=1;rounded=0;endSize=10;fontFamily=Helvetica;fontSize=12;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="c19" target="c17"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

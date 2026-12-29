@@ -1,0 +1,45 @@
+appId: app.viorefiner.desktop
+productName: VioRefiner
+copyright: Copyright © 2026 VioRefiner contributors
+directories:
+  output: release/${version}
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+asar: true
+# Runtime code has no npm dependencies: everything is bundled by electron-vite.
+npmRebuild: false
+# Size: the UI is English-only, so ship just one Chromium locale pack (~48 MB of .pak files otherwise).
+electronLanguages: [en-US]
+# Size: slower build, smaller installer.
+compression: maximum
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  artifactName: ${productName}-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: VioRefiner
+  # Size: no auto-update feed is published, so skip the blockmap and use solid LZMA compression.
+  differentialPackage: false
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+mac:
+  icon: build/icon.png
+  category: public.app-category.video
+  target: [dmg, zip]
+linux:
+  icon: build/icon.png
+  category: AudioVideo
+  target: [AppImage, deb]
+  maintainer: VioRefiner contributors

@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Design tokens — docs/UI-UX.md §4 */
+:root {
+  --gradient-brand: linear-gradient(135deg, #7c3aed 0%, #4c1d95 45%, #0a0a0a 100%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+  color-scheme: dark;
+}
+
+[data-theme='dark'] {
+  --bg: #0a0a0a;
+  --bg-glow: rgba(124, 58, 237, 0.2);
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --surface-glass: rgba(20, 20, 20, 0.72);
+  --border: #2a2a2a;
+  --text: #ededed;
+  --text-muted: #a1a1a1;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #fafafa;
+  --bg-glow: rgba(124, 58, 237, 0.1);
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: #e4e4e7;
+  --text: #171717;
+  --text-muted: #52525b;
+  --accent: #6d28d9;
+  --accent-soft: rgba(109, 40, 217, 0.1);
+  --success: #166534;
+  --warning: #92400e;
+  --danger: #b91c1c;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(17, 17, 17, 0.08);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-glass: var(--surface-glass);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: 'Inter Variable', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, ui-monospace, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-brand {
+  background-image: var(--gradient-brand);
+}
+
+.app-glow::before {
+  content: '';
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  left: -180px;
+  top: -280px;
+  background: radial-gradient(closest-side, var(--bg-glow), transparent);
+  pointer-events: none;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background-image: var(--gradient-brand);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  color: #fff;
+  box-shadow:
+    0 8px 24px rgba(124, 58, 237, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transition:
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    background-position var(--dur-slow) var(--ease-out),
+    opacity var(--dur-fast);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow:
+    0 8px 30px rgba(124, 58, 237, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  background-position: 30% 30%;
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.checkerboard {
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(45deg, var(--surface) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--surface) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--surface) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--surface) 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+
+.timeline-track {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--surface-2) 0 38px,
+    color-mix(in srgb, var(--surface-2) 70%, var(--border)) 38px 40px
+  );
+}
+
+select.vt-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+select.vt-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes vt-shift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+.animate-brand-shift {
+  animation: vt-shift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
