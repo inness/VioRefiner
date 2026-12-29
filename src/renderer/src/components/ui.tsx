@@ -191,7 +191,10 @@ export function SectionLabel({ children, right }: { children: ReactNode; right?:
 
 export function Card({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cx('shadow-card rounded-[var(--radius-lg)] border border-line bg-surface', className)} {...rest}>
+    <div
+      className={cx('shadow-card rounded-[var(--radius-lg)] border border-line bg-surface', className)}
+      {...rest}
+    >
       {children}
     </div>
   );

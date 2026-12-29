@@ -37,7 +37,10 @@ function createWindow(settings: SettingsStore): BrowserWindow {
     title: 'VioRefiner',
     frame: process.platform === 'darwin',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'hidden',
-    backgroundColor: settings.get().theme === 'light' || (settings.get().theme === 'system' && !dark) ? '#FAFAFA' : '#0A0A0A',
+    backgroundColor:
+      settings.get().theme === 'light' || (settings.get().theme === 'system' && !dark)
+        ? '#FAFAFA'
+        : '#0A0A0A',
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),

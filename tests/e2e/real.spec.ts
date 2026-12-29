@@ -17,8 +17,17 @@ test('INT-01 real FFmpeg produces a valid animated AVIF @real', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'viorefiner-real-'));
   const input = join(dir, 'testsrc.mp4');
   const gen = spawnSync('ffmpeg', [
-    '-hide_banner', '-y', '-f', 'lavfi', '-i', 'testsrc=duration=2:size=320x240:rate=24',
-    '-pix_fmt', 'yuv420p', '-c:v', 'libx264', input,
+    '-hide_banner',
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    'testsrc=duration=2:size=320x240:rate=24',
+    '-pix_fmt',
+    'yuv420p',
+    '-c:v',
+    'libx264',
+    input,
   ]);
   expect(gen.status, String(gen.stderr)).toBe(0);
 
@@ -43,10 +52,23 @@ test('INT-01 real FFmpeg produces a valid animated AVIF @real', async () => {
   // 2 s source at 24 fps, Small preset → 15 fps → ~30 frames.
   const probe = spawnSync(
     'ffprobe',
-    ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_name,nb_read_frames,avg_frame_rate', '-of', 'json', output],
+    [
+      '-v',
+      'error',
+      '-count_frames',
+      '-show_entries',
+      'stream=codec_name,nb_read_frames,avg_frame_rate',
+      '-of',
+      'json',
+      output,
+    ],
     { encoding: 'utf8' },
   );
-  const streams = (JSON.parse(probe.stdout).streams ?? []) as { codec_name: string; nb_read_frames: string; avg_frame_rate: string }[];
+  const streams = (JSON.parse(probe.stdout).streams ?? []) as {
+    codec_name: string;
+    nb_read_frames: string;
+    avg_frame_rate: string;
+  }[];
   const sequence = streams.find((s) => Number(s.nb_read_frames) > 1);
   expect(sequence, probe.stdout).toBeDefined();
   expect(sequence!.codec_name).toBe('av1');
@@ -56,5 +78,7 @@ test('INT-01 real FFmpeg produces a valid animated AVIF @real', async () => {
   // The in-app preview actually decodes the image.
   const preview = page.getByTestId('result-preview');
   await expect(preview).toBeVisible();
-  await expect.poll(() => preview.evaluate((img) => (img as unknown as { naturalWidth: number }).naturalWidth)).toBeGreaterThan(0);
+  await expect
+    .poll(() => preview.evaluate((img) => (img as unknown as { naturalWidth: number }).naturalWidth))
+    .toBeGreaterThan(0);
 });

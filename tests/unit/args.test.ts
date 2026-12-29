@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { buildArgs, effectiveDuration, encoderArgs, filterGraph, outputWidth, rav1eTiles } from '../../src/main/ffmpeg/args';
+import {
+  buildArgs,
+  effectiveDuration,
+  encoderArgs,
+  filterGraph,
+  outputWidth,
+  rav1eTiles,
+} from '../../src/main/ffmpeg/args';
 import { DEFAULT_OPTIONS } from '../../src/shared/presets';
 import type { ConversionJob, EncodeOptions } from '../../src/shared/types';
 
@@ -18,7 +25,12 @@ const after = (args: string[], flag: string) => args[args.indexOf(flag) + 1];
 describe('encoderArgs', () => {
   it('UT-ARG-01 maps SVT-AV1 crf and preset', () => {
     expect(encoderArgs({ ...DEFAULT_OPTIONS, encoder: 'libsvtav1', crf: 32, speed: 6 })).toEqual([
-      '-c:v', 'libsvtav1', '-crf', '32', '-preset', '7',
+      '-c:v',
+      'libsvtav1',
+      '-crf',
+      '32',
+      '-preset',
+      '7',
     ]);
     expect(after(encoderArgs({ ...DEFAULT_OPTIONS, speed: 10 }), '-preset')).toBe('12');
     expect(after(encoderArgs({ ...DEFAULT_OPTIONS, speed: 0 }), '-preset')).toBe('0');
@@ -27,7 +39,9 @@ describe('encoderArgs', () => {
   it('UT-ARG-02 maps libaom with cpu-used, b:v 0 and row-mt', () => {
     const a = encoderArgs({ ...DEFAULT_OPTIONS, encoder: 'libaom-av1', crf: 30, speed: 6 });
     expect(a).toEqual(['-c:v', 'libaom-av1', '-crf', '30', '-b:v', '0', '-cpu-used', '5', '-row-mt', '1']);
-    expect(after(encoderArgs({ ...DEFAULT_OPTIONS, encoder: 'libaom-av1', speed: 10 }), '-cpu-used')).toBe('8');
+    expect(after(encoderArgs({ ...DEFAULT_OPTIONS, encoder: 'libaom-av1', speed: 10 }), '-cpu-used')).toBe(
+      '8',
+    );
   });
 
   it('UT-ARG-03 maps rav1e qp from crf and speed', () => {
@@ -92,11 +106,15 @@ describe('filterGraph', () => {
       "scale='min(720,iw)':-2:flags=lanczos",
     );
     // No fps change and no downscale → only the even-dimension guard.
-    expect(filterGraph({ ...DEFAULT_OPTIONS, fps: null, maxWidth: null }, meta)).toBe('scale=trunc(iw/2)*2:trunc(ih/2)*2');
+    expect(filterGraph({ ...DEFAULT_OPTIONS, fps: null, maxWidth: null }, meta)).toBe(
+      'scale=trunc(iw/2)*2:trunc(ih/2)*2',
+    );
   });
 
   it('skips filters that would not change the source', () => {
-    expect(filterGraph({ ...DEFAULT_OPTIONS, fps: 30, maxWidth: 1920 }, meta)).toBe('scale=trunc(iw/2)*2:trunc(ih/2)*2');
+    expect(filterGraph({ ...DEFAULT_OPTIONS, fps: 30, maxWidth: 1920 }, meta)).toBe(
+      'scale=trunc(iw/2)*2:trunc(ih/2)*2',
+    );
     expect(filterGraph({ ...DEFAULT_OPTIONS, fps: 60, maxWidth: null }, { fps: 30, width: 640 })).toBe(
       'scale=trunc(iw/2)*2:trunc(ih/2)*2',
     );

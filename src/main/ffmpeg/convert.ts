@@ -1,6 +1,13 @@
 import type { ChildProcess } from 'node:child_process';
 import { existsSync, renameSync, statSync, unlinkSync } from 'node:fs';
-import type { Capabilities, ConversionJob, ConversionProgress, ConversionResult, Result, VideoMeta } from '@shared/types';
+import type {
+  Capabilities,
+  ConversionJob,
+  ConversionProgress,
+  ConversionResult,
+  Result,
+  VideoMeta,
+} from '@shared/types';
 import { fail, ok } from '@shared/errors';
 import { buildArgs, effectiveDuration } from './args';
 import { ProgressParser } from './progress';

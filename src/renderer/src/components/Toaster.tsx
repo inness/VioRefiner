@@ -7,7 +7,11 @@ export function Toaster() {
   const toasts = useApp((s) => s.toasts);
   const dismiss = useApp((s) => s.dismissToast);
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none absolute right-5 bottom-[88px] z-40 flex flex-col items-end gap-2">
+    <div
+      role="status"
+      aria-live="polite"
+      className="pointer-events-none absolute right-5 bottom-[88px] z-40 flex flex-col items-end gap-2"
+    >
       <AnimatePresence initial={false}>
         {toasts.map((x) => (
           <motion.div
@@ -29,7 +33,12 @@ export function Toaster() {
               <Info size={18} className="shrink-0 text-accent" />
             )}
             <span className="selectable">{x.text}</span>
-            <button type="button" aria-label="Dismiss" className="ml-1 text-muted hover:text-fg" onClick={() => dismiss(x.id)}>
+            <button
+              type="button"
+              aria-label="Dismiss"
+              className="ml-1 text-muted hover:text-fg"
+              onClick={() => dismiss(x.id)}
+            >
               <X size={14} />
             </button>
           </motion.div>

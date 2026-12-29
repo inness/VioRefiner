@@ -20,7 +20,11 @@ test('E2E-01 launches with title bar, drop zone and secure window settings', asy
     // Undocumented but stable runtime API; not in the public typings.
     const wc = w.webContents as unknown as { getLastWebPreferences(): Record<string, unknown> | null };
     const p = wc.getLastWebPreferences();
-    return { contextIsolation: p?.contextIsolation, nodeIntegration: p?.nodeIntegration, sandbox: p?.sandbox };
+    return {
+      contextIsolation: p?.contextIsolation,
+      nodeIntegration: p?.nodeIntegration,
+      sandbox: p?.sandbox,
+    };
   });
   expect(prefs).toEqual({ contextIsolation: true, nodeIntegration: false, sandbox: true });
 

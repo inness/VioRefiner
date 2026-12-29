@@ -125,7 +125,12 @@ export function SettingsDialog() {
           <Button size="sm" onClick={() => void locate()} data-testid="settings-ffmpeg-browse">
             {t.settings.browse}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => void setFfmpegPath(null)} data-testid="settings-ffmpeg-auto">
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => void setFfmpegPath(null)}
+            data-testid="settings-ffmpeg-auto"
+          >
             {t.settings.auto}
           </Button>
         </div>
@@ -133,7 +138,11 @@ export function SettingsDialog() {
 
       <section>
         <SectionLabel>{t.settings.output}</SectionLabel>
-        <div role="radiogroup" aria-label={t.settings.output} className="mb-3 flex flex-col gap-2 text-[13px]">
+        <div
+          role="radiogroup"
+          aria-label={t.settings.output}
+          className="mb-3 flex flex-col gap-2 text-[13px]"
+        >
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="radio"
@@ -161,7 +170,11 @@ export function SettingsDialog() {
               {t.settings.customFolder}
             </label>
             {settings.outputDir && (
-              <span className="selectable truncate text-xs text-muted" title={settings.outputDir} data-testid="settings-output-dir">
+              <span
+                className="selectable truncate text-xs text-muted"
+                title={settings.outputDir}
+                data-testid="settings-output-dir"
+              >
                 {settings.outputDir}
               </span>
             )}
@@ -223,7 +236,10 @@ export function SettingsDialog() {
           label={t.settings.appearance}
           value={settings.theme}
           testIdPrefix="settings-theme"
-          options={(['system', 'light', 'dark'] as const).map((v) => ({ value: v, label: t.settings.themes[v] }))}
+          options={(['system', 'light', 'dark'] as const).map((v) => ({
+            value: v,
+            label: t.settings.themes[v],
+          }))}
           onChange={(theme) => void update({ theme })}
         />
       </section>

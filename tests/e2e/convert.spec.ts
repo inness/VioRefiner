@@ -52,7 +52,9 @@ test('E2E-09 cancel (Esc) stops FFmpeg and leaves no files', async () => {
   const { page } = l;
   await importVideo(page, makeVideo(l.dirs.videos));
   await page.getByTestId('convert-button').click();
-  await expect.poll(async () => parseInt((await page.getByTestId('progress-percent').textContent()) ?? '0', 10)).toBeGreaterThan(5);
+  await expect
+    .poll(async () => parseInt((await page.getByTestId('progress-percent').textContent()) ?? '0', 10))
+    .toBeGreaterThan(5);
 
   await page.keyboard.press('Escape');
 

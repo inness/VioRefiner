@@ -38,9 +38,17 @@ export function TitleBar({ effectiveTheme }: { effectiveTheme: 'light' | 'dark' 
         data-testid="theme-toggle"
         onClick={() => updateSettings({ theme: nextTheme })}
       >
-        {effectiveTheme === 'dark' ? <Moon size={18} strokeWidth={1.75} /> : <Sun size={18} strokeWidth={1.75} />}
+        {effectiveTheme === 'dark' ? (
+          <Moon size={18} strokeWidth={1.75} />
+        ) : (
+          <Sun size={18} strokeWidth={1.75} />
+        )}
       </IconButton>
-      <IconButton label={t.titlebar.settings} data-testid="settings-button" onClick={() => setSettingsOpen(true)}>
+      <IconButton
+        label={t.titlebar.settings}
+        data-testid="settings-button"
+        onClick={() => setSettingsOpen(true)}
+      >
         <Settings2 size={18} strokeWidth={1.75} />
       </IconButton>
       {isMac ? (

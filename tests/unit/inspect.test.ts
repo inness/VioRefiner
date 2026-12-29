@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, hasAvifMuxer, hasLoopOption, parseEncoders, parseVersion } from '../../src/main/ffmpeg/inspect';
+import {
+  evaluate,
+  hasAvifMuxer,
+  hasLoopOption,
+  parseEncoders,
+  parseVersion,
+} from '../../src/main/ffmpeg/inspect';
 import type { Capabilities } from '../../src/shared/types';
 
 const caps = (c: Partial<Capabilities> = {}): Capabilities => ({
@@ -15,8 +21,15 @@ const caps = (c: Partial<Capabilities> = {}): Capabilities => ({
 
 describe('parseVersion', () => {
   it('UT-INS-01 handles release, n-prefixed and snapshot builds', () => {
-    expect(parseVersion('ffmpeg version 7.1 Copyright (c) 2000-2024')).toEqual({ version: '7.1', major: 7, minor: 1 });
-    expect(parseVersion('ffmpeg version 6.0.1-essentials_build-www.gyan.dev')).toMatchObject({ major: 6, minor: 0 });
+    expect(parseVersion('ffmpeg version 7.1 Copyright (c) 2000-2024')).toEqual({
+      version: '7.1',
+      major: 7,
+      minor: 1,
+    });
+    expect(parseVersion('ffmpeg version 6.0.1-essentials_build-www.gyan.dev')).toMatchObject({
+      major: 6,
+      minor: 0,
+    });
     expect(parseVersion('ffmpeg version n7.1-12-gabc123 Copyright')).toMatchObject({ major: 7, minor: 1 });
     expect(parseVersion('ffmpeg version 2024-05-01-git-1234abcd-full_build')).toMatchObject({ major: 99 });
     expect(parseVersion('ffmpeg version N-113000-g0123456')).toMatchObject({ major: 99 });

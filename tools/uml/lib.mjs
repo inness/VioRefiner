@@ -67,7 +67,7 @@ export class Diagram {
   v(label, x, y, w, h, style, parent = '1') {
     const id = this.id();
     this.cells.push(
-      `<mxCell id="${id}" value="${esc(label)}" style="${esc(style)}" vertex="1" parent="${parent}"><mxGeometry x="${x}" y="${y}" width="${w}" height="${h}" as="geometry"/></mxCell>`
+      `<mxCell id="${id}" value="${esc(label)}" style="${esc(style)}" vertex="1" parent="${parent}"><mxGeometry x="${x}" y="${y}" width="${w}" height="${h}" as="geometry"/></mxCell>`,
     );
     return id;
   }
@@ -83,7 +83,7 @@ export class Diagram {
       geo += `<Array as="points">${opts.points.map(([x, y]) => `<mxPoint x="${x}" y="${y}"/>`).join('')}</Array>`;
     const st = style + (opts.extra ?? '');
     this.cells.push(
-      `<mxCell id="${id}" value="${esc(label)}" style="${esc(st)}" edge="1" parent="1"${s}${t}><mxGeometry relative="1" as="geometry">${geo}</mxGeometry></mxCell>`
+      `<mxCell id="${id}" value="${esc(label)}" style="${esc(st)}" edge="1" parent="1"${s}${t}><mxGeometry relative="1" as="geometry">${geo}</mxGeometry></mxCell>`,
     );
     if (opts.srcLabel) this.edgeLabel(id, opts.srcLabel, -1);
     if (opts.tgtLabel) this.edgeLabel(id, opts.tgtLabel, 1);
@@ -93,7 +93,7 @@ export class Diagram {
     const id = this.id();
     const align = pos < 0 ? 'align=left;verticalAlign=bottom;' : 'align=right;verticalAlign=bottom;';
     this.cells.push(
-      `<mxCell id="${id}" value="${esc(text)}" style="${esc(S.edgeLabel + align)}" vertex="1" connectable="0" parent="${edgeId}"><mxGeometry x="${pos * 0.75}" relative="1" as="geometry"><mxPoint x="${pos < 0 ? 6 : -6}" y="-6" as="offset"/></mxGeometry></mxCell>`
+      `<mxCell id="${id}" value="${esc(text)}" style="${esc(S.edgeLabel + align)}" vertex="1" connectable="0" parent="${edgeId}"><mxGeometry x="${pos * 0.75}" relative="1" as="geometry"><mxPoint x="${pos < 0 ? 6 : -6}" y="-6" as="offset"/></mxGeometry></mxCell>`,
     );
   }
   xml() {
@@ -159,8 +159,9 @@ export function addComponent(d, x, y, w, h, name, stereo = 'component', parent =
     y,
     w,
     h,
-    S.component + 'verticalAlign=middle;'
-  , parent);
+    S.component + 'verticalAlign=middle;',
+    parent,
+  );
   d.v('', w - 26, 6, 18, 20, S.componentIcon, id);
   return id;
 }
@@ -239,13 +240,15 @@ export function sequence(d, { title, participants, steps, x0 = 40, y0 = 60, gap 
   const end = y + 20;
   participants.forEach((p) => {
     const st = p.actor ? S.actorLifeline : S.lifeline;
-    const label = p.stereo ? `<span style="font-size:10px;">«${esc(p.stereo)}»</span><br/>${esc(p.label)}` : esc(p.label);
+    const label = p.stereo
+      ? `<span style="font-size:10px;">«${esc(p.stereo)}»</span><br/>${esc(p.label)}`
+      : esc(p.label);
     // lifelines first in z-order: unshift
     const id = 'l' + p.id;
     const lw = p.actor ? 30 : width;
     const lx = p.actor ? pos[p.id].cx - 15 : pos[p.id].x;
     d.cells.unshift(
-      `<mxCell id="${id}" value="${esc(label)}" style="${esc(st)}" vertex="1" parent="1"><mxGeometry x="${lx}" y="${y0}" width="${lw}" height="${end - y0}" as="geometry"/></mxCell>`
+      `<mxCell id="${id}" value="${esc(label)}" style="${esc(st)}" vertex="1" parent="1"><mxGeometry x="${lx}" y="${y0}" width="${lw}" height="${end - y0}" as="geometry"/></mxCell>`,
     );
     // activation bar spanning first..last message of this participant
     const sp = span[p.id];
@@ -253,7 +256,7 @@ export function sequence(d, { title, participants, steps, x0 = 40, y0 = 60, gap 
       d.cells.splice(
         participants.length,
         0,
-        `<mxCell id="a${p.id}" value="" style="${esc(S.activation)}" vertex="1" parent="1"><mxGeometry x="${pos[p.id].cx - 5}" y="${sp.min - 8}" width="10" height="${sp.max - sp.min + 16}" as="geometry"/></mxCell>`
+        `<mxCell id="a${p.id}" value="" style="${esc(S.activation)}" vertex="1" parent="1"><mxGeometry x="${pos[p.id].cx - 5}" y="${sp.min - 8}" width="10" height="${sp.max - sp.min + 16}" as="geometry"/></mxCell>`,
       );
     }
   });

@@ -22,10 +22,17 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   const out: Partial<Settings> = {};
   if ('ffmpegPath' in o) out.ffmpegPath = str(o.ffmpegPath);
   if ('outputDir' in o) out.outputDir = str(o.outputDir);
-  if (typeof o.filenamePattern === 'string') out.filenamePattern = o.filenamePattern.slice(0, 200) || '{name}';
-  if (o.overwrite === 'ask' || o.overwrite === 'overwrite' || o.overwrite === 'keep-both') out.overwrite = o.overwrite;
+  if (typeof o.filenamePattern === 'string')
+    out.filenamePattern = o.filenamePattern.slice(0, 200) || '{name}';
+  if (o.overwrite === 'ask' || o.overwrite === 'overwrite' || o.overwrite === 'keep-both')
+    out.overwrite = o.overwrite;
   if (o.theme === 'system' || o.theme === 'light' || o.theme === 'dark') out.theme = o.theme;
-  if (o.lastPreset === 'small' || o.lastPreset === 'balanced' || o.lastPreset === 'high' || o.lastPreset === 'custom')
+  if (
+    o.lastPreset === 'small' ||
+    o.lastPreset === 'balanced' ||
+    o.lastPreset === 'high' ||
+    o.lastPreset === 'custom'
+  )
     out.lastPreset = o.lastPreset;
   if ('lastOptions' in o) out.lastOptions = isEncodeOptions(o.lastOptions) ? o.lastOptions : null;
   return out;

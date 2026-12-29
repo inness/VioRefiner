@@ -14,7 +14,10 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   const user = d.v('User', 70, 350, 40, 80, S.actor);
   const ff = d.v('«system»<br/>FFmpeg', 960, 330, 40, 80, S.actor);
 
-  const W = 180, H = 56, L = 270, R = 590;
+  const W = 180,
+    H = 56,
+    L = 270,
+    R = 590;
   const uc = (label, x, y) => d.v(label, x, y, W, H, S.usecase);
   const imp = uc('Import MP4 video', L, 80);
   const prev = uc('Preview video', L, 155);
@@ -74,7 +77,14 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   d.e(ipc, ifIpc, '', S.assoc);
 
   const xs = [60, 280, 500, 720, 940, 1160];
-  const names = ['Settings Store', 'FFmpeg Locator', 'FFmpeg Inspector', 'Media Prober', 'Converter', 'Media Protocol (vt-media://)'];
+  const names = [
+    'Settings Store',
+    'FFmpeg Locator',
+    'FFmpeg Inspector',
+    'Media Prober',
+    'Converter',
+    'Media Protocol (vt-media://)',
+  ];
   const row = names.map((n, i) => addComponent(d, xs[i], 610, 190, 64, n));
   const [settings, locator, inspector, prober, converter, protocol] = row;
   row.forEach((c) => d.e(ipc, c, '', S.dep));
@@ -90,11 +100,24 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
 
   const fs = addComponent(d, 900, 880, 220, 64, 'File System', 'subsystem');
   d.e(converter, fs, '«write»', S.dep, { extra: 'exitX=0.1;exitY=1;entryX=0.27;entryY=0;' });
-  d.e(protocol, fs, '«read»', S.dep, { points: [[1255, 912]], extra: 'exitX=0.5;exitY=1;entryX=1;entryY=0.5;' });
-  d.e(settings, fs, 'settings.json', S.dep, { points: [[155, 990], [1010, 990]], extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;' });
+  d.e(protocol, fs, '«read»', S.dep, {
+    points: [[1255, 912]],
+    extra: 'exitX=0.5;exitY=1;entryX=1;entryY=0.5;',
+  });
+  d.e(settings, fs, 'settings.json', S.dep, {
+    points: [
+      [155, 990],
+      [1010, 990],
+    ],
+    extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;',
+  });
 
   d.e(ui, protocol, '«use» &lt;video&gt; / &lt;img&gt; src', S.dep, {
-    points: [[560, 20], [1420, 20], [1420, 642]],
+    points: [
+      [560, 20],
+      [1420, 20],
+      [1420, 642],
+    ],
     extra: 'exitX=0.5;exitY=0;entryX=1;entryY=0.5;',
   });
   save(d, '02-component.drawio');
@@ -107,76 +130,164 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   const d = new Diagram('Class — Domain Model');
   d.v('VioRefiner — Class Diagram: Shared Domain Model (src/shared/types.ts)', 20, 0, 900, 30, S.title);
   const W = 250;
-  const settings = addClass(d, 40, 50, W, 'Settings', [
-    '+ ffmpegPath: string | null',
-    '+ outputDir: string | null',
-    '+ filenamePattern: string',
-    '+ overwrite: ExistingFileHandling',
-    '+ theme: ThemeMode',
-    '+ lastPreset: PresetId',
-    '+ lastOptions: EncodeOptions | null',
-  ], null);
-  const opts = addClass(d, 380, 50, W, 'EncodeOptions', [
-    '+ encoder: Encoder',
-    '+ crf: number {0..63}',
-    '+ speed: number {0..10}',
-    '+ fps: number | null',
-    '+ maxWidth: number | null',
-    "+ loop: 'infinite' | 'once'",
-    "+ pixelFormat: 'yuv420p' | 'yuv444p'",
-  ], null);
-  const job = addClass(d, 720, 50, W, 'ConversionJob', [
-    '+ input: string',
-    '+ trimStart: number',
-    '+ trimEnd: number',
-    '+ options: EncodeOptions',
-    '+ preset: PresetId',
-    "+ overwrite?: 'overwrite' | 'keep-both'",
-  ], null);
-  const prog = addClass(d, 1060, 50, W, 'ConversionProgress', [
-    '+ percent: number',
-    '+ outTimeSec: number',
-    '+ fps: number',
-    '+ speed: number',
-    '+ elapsedSec: number',
-    '+ etaSec: number | null',
-  ], null);
-  const res = addClass(d, 1060, 290, W, 'ConversionResult', [
-    '+ output: string',
-    '+ url: string',
-    '+ inputSize: number',
-    '+ outputSize: number',
-    '+ elapsedSec: number',
-  ], null);
+  const settings = addClass(
+    d,
+    40,
+    50,
+    W,
+    'Settings',
+    [
+      '+ ffmpegPath: string | null',
+      '+ outputDir: string | null',
+      '+ filenamePattern: string',
+      '+ overwrite: ExistingFileHandling',
+      '+ theme: ThemeMode',
+      '+ lastPreset: PresetId',
+      '+ lastOptions: EncodeOptions | null',
+    ],
+    null,
+  );
+  const opts = addClass(
+    d,
+    380,
+    50,
+    W,
+    'EncodeOptions',
+    [
+      '+ encoder: Encoder',
+      '+ crf: number {0..63}',
+      '+ speed: number {0..10}',
+      '+ fps: number | null',
+      '+ maxWidth: number | null',
+      "+ loop: 'infinite' | 'once'",
+      "+ pixelFormat: 'yuv420p' | 'yuv444p'",
+    ],
+    null,
+  );
+  const job = addClass(
+    d,
+    720,
+    50,
+    W,
+    'ConversionJob',
+    [
+      '+ input: string',
+      '+ trimStart: number',
+      '+ trimEnd: number',
+      '+ options: EncodeOptions',
+      '+ preset: PresetId',
+      "+ overwrite?: 'overwrite' | 'keep-both'",
+    ],
+    null,
+  );
+  const prog = addClass(
+    d,
+    1060,
+    50,
+    W,
+    'ConversionProgress',
+    [
+      '+ percent: number',
+      '+ outTimeSec: number',
+      '+ fps: number',
+      '+ speed: number',
+      '+ elapsedSec: number',
+      '+ etaSec: number | null',
+    ],
+    null,
+  );
+  const res = addClass(
+    d,
+    1060,
+    290,
+    W,
+    'ConversionResult',
+    [
+      '+ output: string',
+      '+ url: string',
+      '+ inputSize: number',
+      '+ outputSize: number',
+      '+ elapsedSec: number',
+    ],
+    null,
+  );
 
-  const status = addClass(d, 40, 360, W, 'FfmpegStatus', [
-    "+ state: 'ok' | 'missing' | 'unsupported'",
-    '+ ffmpegPath: string | null',
-    '+ ffprobePath: string | null',
-    '+ source: LocateSource | null',
-    '+ capabilities: Capabilities | null',
-    '+ issue: ErrorCode | null',
-  ], null);
-  const caps = addClass(d, 380, 360, W, 'Capabilities', [
-    '+ version: string',
-    '+ major: number',
-    '+ minor: number',
-    '+ encoders: Encoder[]',
-    '+ avifMuxer: boolean',
-    '+ loopOption: boolean',
-    '+ hasProbe: boolean',
-  ], null);
-  const loaded = addClass(d, 720, 360, W, 'LoadedVideo', ['+ path: string', '+ name: string', '+ meta: VideoMeta', '+ url: string'], null);
-  const meta = addClass(d, 720, 560, W, 'VideoMeta', [
-    '+ width: number',
-    '+ height: number',
-    '+ fps: number',
-    '+ duration: number',
-    '+ codec: string',
-    '+ size: number',
-  ], null);
-  const err = addClass(d, 1060, 500, W, 'AppError', ['+ code: ErrorCode', '+ message: string', '+ log?: string'], null);
-  const result = addClass(d, 1060, 650, W, 'Result<T>', ['+ ok: boolean', '+ value?: T', '+ error?: AppError'], null);
+  const status = addClass(
+    d,
+    40,
+    360,
+    W,
+    'FfmpegStatus',
+    [
+      "+ state: 'ok' | 'missing' | 'unsupported'",
+      '+ ffmpegPath: string | null',
+      '+ ffprobePath: string | null',
+      '+ source: LocateSource | null',
+      '+ capabilities: Capabilities | null',
+      '+ issue: ErrorCode | null',
+    ],
+    null,
+  );
+  const caps = addClass(
+    d,
+    380,
+    360,
+    W,
+    'Capabilities',
+    [
+      '+ version: string',
+      '+ major: number',
+      '+ minor: number',
+      '+ encoders: Encoder[]',
+      '+ avifMuxer: boolean',
+      '+ loopOption: boolean',
+      '+ hasProbe: boolean',
+    ],
+    null,
+  );
+  const loaded = addClass(
+    d,
+    720,
+    360,
+    W,
+    'LoadedVideo',
+    ['+ path: string', '+ name: string', '+ meta: VideoMeta', '+ url: string'],
+    null,
+  );
+  const meta = addClass(
+    d,
+    720,
+    560,
+    W,
+    'VideoMeta',
+    [
+      '+ width: number',
+      '+ height: number',
+      '+ fps: number',
+      '+ duration: number',
+      '+ codec: string',
+      '+ size: number',
+    ],
+    null,
+  );
+  const err = addClass(
+    d,
+    1060,
+    500,
+    W,
+    'AppError',
+    ['+ code: ErrorCode', '+ message: string', '+ log?: string'],
+    null,
+  );
+  const result = addClass(
+    d,
+    1060,
+    650,
+    W,
+    'Result<T>',
+    ['+ ok: boolean', '+ value?: T', '+ error?: AppError'],
+    null,
+  );
 
   const E = (x, y, name, vals) => addClass(d, x, y, 200, name, vals, null, 'enumeration');
   E(40, 640, 'Encoder', ['libsvtav1', 'libaom-av1', 'librav1e']);
@@ -185,9 +296,18 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   E(260, 800, 'ExistingFileHandling', ['ask', 'overwrite', 'keep-both']);
   E(40, 800, 'LocateSource', ['settings', 'env', 'path', 'common']);
   E(480, 800, 'ErrorCode', [
-    'FFMPEG_NOT_FOUND', 'FFMPEG_TOO_OLD', 'NO_AVIF_MUXER', 'NO_AV1_ENCODER', 'FFMPEG_INVALID',
-    'INPUT_NOT_FOUND', 'INPUT_UNSUPPORTED', 'PROBE_FAILED', 'OUTPUT_DIR_NOT_WRITABLE',
-    'BUSY', 'CONVERSION_FAILED', 'CONVERSION_CANCELLED',
+    'FFMPEG_NOT_FOUND',
+    'FFMPEG_TOO_OLD',
+    'NO_AVIF_MUXER',
+    'NO_AV1_ENCODER',
+    'FFMPEG_INVALID',
+    'INPUT_NOT_FOUND',
+    'INPUT_UNSUPPORTED',
+    'PROBE_FAILED',
+    'OUTPUT_DIR_NOT_WRITABLE',
+    'BUSY',
+    'CONVERSION_FAILED',
+    'CONVERSION_CANCELLED',
   ]);
 
   d.e(settings.id, opts.id, 'lastOptions', S.aggregation, { srcLabel: '1', tgtLabel: '0..1' });
@@ -208,70 +328,152 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   const d = new Diagram('Class — Main Process');
   d.v('VioRefiner — Class Diagram: Main-Process Modules (src/main)', 20, 0, 900, 30, S.title);
   const W = 270;
-  const ipc = addClass(d, 870, 50, 300, 'IpcRouter', ['- converter: Converter', '- status: FfmpegStatus'], [
-    '+ register(win: BrowserWindow): void',
-    '- refreshStatus(): Promise<FfmpegStatus>',
-    '- validatePath(p: unknown): string',
-  ], 'module');
+  const ipc = addClass(
+    d,
+    870,
+    50,
+    300,
+    'IpcRouter',
+    ['- converter: Converter', '- status: FfmpegStatus'],
+    [
+      '+ register(win: BrowserWindow): void',
+      '- refreshStatus(): Promise<FfmpegStatus>',
+      '- validatePath(p: unknown): string',
+    ],
+    'module',
+  );
 
   const xs = [20, 360, 700, 1030, 1360, 1730];
   const Y = 260;
-  const settings = addClass(d, xs[0], Y, W, 'SettingsStore', ['- file: string', '- cache: Settings'], [
-    '+ get(): Settings',
-    '+ set(patch: Partial<Settings>): Settings',
-    '- load(): Settings',
-    '- save(): void',
-  ]);
-  const locator = addClass(d, xs[1], Y, W, 'Locator', [], [
-    '+ locateFfmpeg(custom, env): LocateResult',
-    '+ siblingProbe(ffmpeg): string | null',
-    '- fromPathEnv(): string | null',
-    '- fromCommonDirs(): string | null',
-  ], 'module');
-  const inspector = addClass(d, xs[2], Y, W, 'Inspector', [], [
-    '+ inspect(ffmpeg): Promise<Capabilities>',
-    '+ parseVersion(text): Version',
-    '+ parseEncoders(text): Encoder[]',
-    '+ hasAvifMuxer(text): boolean',
-    '+ evaluate(caps): ErrorCode | null',
-  ], 'module');
-  const prober = addClass(d, xs[3], Y, W, 'Prober', [], [
-    '+ probe(file, tools): Promise<VideoMeta>',
-    '+ parseFfprobeJson(json): VideoMeta',
-    '+ parseFfmpegInfo(stderr): VideoMeta',
-  ], 'module');
-  const converter = addClass(d, xs[4], Y, W, 'Converter', ['- proc: ChildProcess | null', '- cancelled: boolean'], [
-    '+ start(job, ctx, onProgress): Promise<Result>',
-    '+ cancel(): void',
-    '+ isBusy(): boolean',
-  ]);
-  const protocol = addClass(d, xs[5], Y, W, 'MediaProtocol', ['- allowed: Set<string>'], [
-    '+ registerScheme(): void',
-    '+ handle(req: Request): Promise<Response>',
-    '+ allow(path): string',
-  ]);
+  const settings = addClass(
+    d,
+    xs[0],
+    Y,
+    W,
+    'SettingsStore',
+    ['- file: string', '- cache: Settings'],
+    [
+      '+ get(): Settings',
+      '+ set(patch: Partial<Settings>): Settings',
+      '- load(): Settings',
+      '- save(): void',
+    ],
+  );
+  const locator = addClass(
+    d,
+    xs[1],
+    Y,
+    W,
+    'Locator',
+    [],
+    [
+      '+ locateFfmpeg(custom, env): LocateResult',
+      '+ siblingProbe(ffmpeg): string | null',
+      '- fromPathEnv(): string | null',
+      '- fromCommonDirs(): string | null',
+    ],
+    'module',
+  );
+  const inspector = addClass(
+    d,
+    xs[2],
+    Y,
+    W,
+    'Inspector',
+    [],
+    [
+      '+ inspect(ffmpeg): Promise<Capabilities>',
+      '+ parseVersion(text): Version',
+      '+ parseEncoders(text): Encoder[]',
+      '+ hasAvifMuxer(text): boolean',
+      '+ evaluate(caps): ErrorCode | null',
+    ],
+    'module',
+  );
+  const prober = addClass(
+    d,
+    xs[3],
+    Y,
+    W,
+    'Prober',
+    [],
+    [
+      '+ probe(file, tools): Promise<VideoMeta>',
+      '+ parseFfprobeJson(json): VideoMeta',
+      '+ parseFfmpegInfo(stderr): VideoMeta',
+    ],
+    'module',
+  );
+  const converter = addClass(
+    d,
+    xs[4],
+    Y,
+    W,
+    'Converter',
+    ['- proc: ChildProcess | null', '- cancelled: boolean'],
+    ['+ start(job, ctx, onProgress): Promise<Result>', '+ cancel(): void', '+ isBusy(): boolean'],
+  );
+  const protocol = addClass(
+    d,
+    xs[5],
+    Y,
+    W,
+    'MediaProtocol',
+    ['- allowed: Set<string>'],
+    ['+ registerScheme(): void', '+ handle(req: Request): Promise<Response>', '+ allow(path): string'],
+  );
 
   const Y2 = 540;
-  const runner = addClass(d, 560, Y2, 300, 'ToolRunner', [], [
-    '+ spawnTool(bin, args): ChildProcess',
-    '+ runTool(bin, args): Promise<ToolOutput>',
-  ], 'module');
-  const argsB = addClass(d, 1000, Y2, W, 'ArgsBuilder', [], [
-    '+ buildArgs(job, meta, caps, out): string[]',
-    '+ encoderArgs(opts): string[]',
-    '+ filterGraph(opts, meta): string | null',
-  ], 'utility');
-  const parser = addClass(d, 1350, Y2, W, 'ProgressParser', ['- buffer: string', '- block: Map<string,string>', '- duration: number'], [
-    '+ push(chunk: string): ConversionProgress[]',
-    '- toProgress(block): ConversionProgress',
-  ]);
-  const out = addClass(d, 1700, Y2, W, 'OutputResolver', [], [
-    '+ resolveOutputPath(input, settings, preset, now): string',
-    '+ nextFreeName(path, exists): string',
-    '+ sanitize(name): string',
-  ], 'utility');
+  const runner = addClass(
+    d,
+    560,
+    Y2,
+    300,
+    'ToolRunner',
+    [],
+    ['+ spawnTool(bin, args): ChildProcess', '+ runTool(bin, args): Promise<ToolOutput>'],
+    'module',
+  );
+  const argsB = addClass(
+    d,
+    1000,
+    Y2,
+    W,
+    'ArgsBuilder',
+    [],
+    [
+      '+ buildArgs(job, meta, caps, out): string[]',
+      '+ encoderArgs(opts): string[]',
+      '+ filterGraph(opts, meta): string | null',
+    ],
+    'utility',
+  );
+  const parser = addClass(
+    d,
+    1350,
+    Y2,
+    W,
+    'ProgressParser',
+    ['- buffer: string', '- block: Map<string,string>', '- duration: number'],
+    ['+ push(chunk: string): ConversionProgress[]', '- toProgress(block): ConversionProgress'],
+  );
+  const out = addClass(
+    d,
+    1700,
+    Y2,
+    W,
+    'OutputResolver',
+    [],
+    [
+      '+ resolveOutputPath(input, settings, preset, now): string',
+      '+ nextFreeName(path, exists): string',
+      '+ sanitize(name): string',
+    ],
+    'utility',
+  );
 
-  for (const c of [settings, locator, inspector, prober, converter, protocol]) d.e(ipc.id, c.id, '', S.navAssoc);
+  for (const c of [settings, locator, inspector, prober, converter, protocol])
+    d.e(ipc.id, c.id, '', S.navAssoc);
   d.e(inspector.id, runner.id, '«use»', S.dep);
   d.e(prober.id, runner.id, '«use»', S.dep);
   d.e(locator.id, runner.id, '«use»', S.dep);
@@ -454,17 +656,45 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   d.e(loading, empty, 'probe failed', S.trans, { extra: 'exitX=0;exitY=0.7;entryX=1;entryY=0.7;' });
   d.e(loading, loaded, 'probe ok', S.trans, { extra: 'exitY=0.3;entryX=0;entryY=0.3;' });
   d.e(loaded, loading, 'replace file', S.trans, { extra: 'exitX=0;exitY=0.7;entryX=1;entryY=0.7;' });
-  d.e(loaded, confirm, 'convert [exists ∧ ask]', S.trans, { points: [[679, 175]], extra: 'exitX=0.3;exitY=0;entryX=0;entryY=0.5;' });
+  d.e(loaded, confirm, 'convert [exists ∧ ask]', S.trans, {
+    points: [[679, 175]],
+    extra: 'exitX=0.3;exitY=0;entryX=0;entryY=0.5;',
+  });
   d.e(confirm, loaded, 'cancel', S.trans, { extra: 'exitX=0.15;exitY=1;entryX=0.85;entryY=0;' });
-  d.e(confirm, converting, 'overwrite /<br/>keep both', S.trans, { points: [[1045, 175]], extra: 'exitX=1;exitY=0.5;entryX=0.5;entryY=0;' });
+  d.e(confirm, converting, 'overwrite /<br/>keep both', S.trans, {
+    points: [[1045, 175]],
+    extra: 'exitX=1;exitY=0.5;entryX=0.5;entryY=0;',
+  });
   d.e(loaded, converting, 'convert', S.trans, { extra: 'exitY=0.3;entryX=0;entryY=0.3;' });
   d.e(converting, loaded, 'cancel', S.trans, { extra: 'exitX=0;exitY=0.7;entryX=1;entryY=0.7;' });
   d.e(converting, done, 'exit 0', S.trans, { extra: 'exitX=1;exitY=0.2;entryX=0;entryY=0.5;' });
   d.e(converting, error, 'failure', S.trans, { extra: 'exitX=1;exitY=0.8;entryX=0;entryY=0.3;' });
-  d.e(error, converting, 'try again', S.trans, { points: [[1045, 445]], extra: 'exitX=0;exitY=0.5;entryX=0.5;entryY=1;' });
-  d.e(error, loaded, 'back', S.trans, { points: [[1315, 545], [705, 545]], extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;' });
-  d.e(done, loaded, 'back to settings', S.trans, { points: [[1315, 120], [731, 120]], extra: 'exitX=0.5;exitY=0;entryX=0.7;entryY=0;' });
-  d.e(done, empty, 'convert another', S.trans, { points: [[1420, 205], [1420, 92], [195, 92]], extra: 'exitX=1;exitY=0.5;entryX=0.5;entryY=0;' });
+  d.e(error, converting, 'try again', S.trans, {
+    points: [[1045, 445]],
+    extra: 'exitX=0;exitY=0.5;entryX=0.5;entryY=1;',
+  });
+  d.e(error, loaded, 'back', S.trans, {
+    points: [
+      [1315, 545],
+      [705, 545],
+    ],
+    extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;',
+  });
+  d.e(done, loaded, 'back to settings', S.trans, {
+    points: [
+      [1315, 120],
+      [731, 120],
+    ],
+    extra: 'exitX=0.5;exitY=0;entryX=0.7;entryY=0;',
+  });
+  d.e(done, empty, 'convert another', S.trans, {
+    points: [
+      [1420, 205],
+      [1420, 92],
+      [195, 92],
+    ],
+    extra: 'exitX=1;exitY=0.5;entryX=0.5;entryY=0;',
+  });
 
   // orthogonal region: FFmpeg gate
   d.v('FfmpegGate', 20, 640, 900, 320, S.composite);
@@ -475,11 +705,26 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   const missing = st('Missing', 520, 850);
   d.e(gi, checking, '', S.trans);
   d.e(checking, ready, 'state = ok', S.trans, { extra: 'exitX=1;exitY=0.1;entryX=0;entryY=0.5;' });
-  d.e(checking, unsupported, 'too old / no AV1 / no muxer', S.trans, { extra: 'exitX=1;exitY=0.35;entryX=0;entryY=0.35;' });
+  d.e(checking, unsupported, 'too old / no AV1 / no muxer', S.trans, {
+    extra: 'exitX=1;exitY=0.35;entryX=0;entryY=0.35;',
+  });
   d.e(unsupported, checking, 'path changed', S.trans, { extra: 'exitX=0;exitY=0.7;entryX=1;entryY=0.7;' });
   d.e(checking, missing, 'not found', S.trans, { extra: 'exitX=1;exitY=0.95;entryX=0;entryY=0.5;' });
-  d.e(missing, checking, 're-check / locate', S.trans, { points: [[585, 935], [175, 935]], extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;' });
-  const note = d.v('Orthogonal region.<br/><b>Convert</b> is enabled only in<br/>AppState::Loaded ∧ FfmpegGate::Ready', 990, 670, 270, 70, S.note);
+  d.e(missing, checking, 're-check / locate', S.trans, {
+    points: [
+      [585, 935],
+      [175, 935],
+    ],
+    extra: 'exitX=0.5;exitY=1;entryX=0.5;entryY=1;',
+  });
+  const note = d.v(
+    'Orthogonal region.<br/><b>Convert</b> is enabled only in<br/>AppState::Loaded ∧ FfmpegGate::Ready',
+    990,
+    670,
+    270,
+    70,
+    S.note,
+  );
   d.e(note, ready, '', S.noteLink);
   save(d, '08-state-machine.drawio');
 }
@@ -546,7 +791,10 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   t(parse, merge1, '', { points: [[665, 787]], extra: 'exitX=0.5;exitY=0;entryX=1;entryY=0.5;' });
   t(dExit, dCode, '[process exited]');
   t(dCode, rename, '[code 0]');
-  t(dCode, delCancel, '[killed by user]', { points: [[155, 1035]], extra: 'exitX=0;exitY=0.5;entryX=0.5;entryY=0;' });
+  t(dCode, delCancel, '[killed by user]', {
+    points: [[155, 1035]],
+    extra: 'exitX=0;exitY=0.5;entryX=0.5;entryY=0;',
+  });
   t(dCode, delFail, '[code ≠ 0]', { points: [[620, 1035]], extra: 'exitX=1;exitY=0.5;entryX=0.5;entryY=0;' });
   t(rename, stat);
   t(stat, okRet);
@@ -555,7 +803,8 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   t(delFail, failRet);
   t(cancelRet, fin, '', { points: [[155, 1334]], extra: 'exitX=0.5;exitY=1;entryX=0;entryY=0.5;' });
   t(failRet, fin, '', { points: [[620, 1334]], extra: 'exitX=0.5;exitY=1;entryX=1;entryY=0.5;' });
-  for (const r of [rBusy, rFf, rIn, rW]) t(r, errFin, '', { points: [[1034, 0]].slice(0, 0), extra: 'exitX=1;exitY=0.5;' });
+  for (const r of [rBusy, rFf, rIn, rW])
+    t(r, errFin, '', { points: [[1034, 0]].slice(0, 0), extra: 'exitX=1;exitY=0.5;' });
   save(d, '09-activity-conversion.drawio');
 }
 
@@ -565,7 +814,14 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
 {
   const d = new Diagram('Deployment');
   d.v('VioRefiner — Deployment Diagram', 20, 0, 600, 30, S.title);
-  d.v('«device»<br/><b>User workstation</b><br/>Windows 10+ / macOS 12+ / Linux x64', 20, 40, 1060, 560, S.node);
+  d.v(
+    '«device»<br/><b>User workstation</b><br/>Windows 10+ / macOS 12+ / Linux x64',
+    20,
+    40,
+    1060,
+    560,
+    S.node,
+  );
   d.v('«execution environment»<br/><b>Electron runtime</b> (Chromium + Node.js)', 50, 120, 520, 440, S.node);
   const exe = d.v('«artifact»<br/><b>VioRefiner.exe</b>', 80, 200, 200, 60, S.artifact);
   const asar = d.v('«artifact»<br/><b>app.asar</b>', 330, 200, 200, 60, S.artifact);
@@ -586,13 +842,39 @@ const save = (d, file) => d.save(`${OUT}/${file}`);
   const mp4 = d.v('«artifact»<br/>*.mp4 (input)', 650, 410, 170, 50, S.artifact);
   const avif = d.v('«artifact»<br/>*.avif (output)', 650, 490, 170, 50, S.artifact);
 
-  d.e(mainJs, ff, '«spawn»', S.dep, { points: [[150, 590], [600, 590], [600, 235]], extra: 'exitX=0.5;exitY=1;entryX=0;entryY=0.5;' });
+  d.e(mainJs, ff, '«spawn»', S.dep, {
+    points: [
+      [150, 590],
+      [600, 590],
+      [600, 235],
+    ],
+    extra: 'exitX=0.5;exitY=1;entryX=0;entryY=0.5;',
+  });
   d.e(ff, fp, 'sibling', S.assoc + 'labelBackgroundColor=#ffffff;verticalAlign=bottom;');
-  d.e(mainJs, set, 'read / write', S.dep, { points: [[115, 580], [935, 580]], extra: 'exitX=0.25;exitY=1;entryX=0.5;entryY=1;' });
+  d.e(mainJs, set, 'read / write', S.dep, {
+    points: [
+      [115, 580],
+      [935, 580],
+    ],
+    extra: 'exitX=0.25;exitY=1;entryX=0.5;entryY=1;',
+  });
   d.e(ff, mp4, 'reads', S.dep, { extra: 'exitX=0.55;exitY=1;entryX=0.55;entryY=0;' });
-  d.e(ff, avif, 'writes', S.dep, { points: [[835, 259], [835, 515]], extra: 'exitX=1;exitY=0.85;entryX=1;entryY=0.5;' });
+  d.e(ff, avif, 'writes', S.dep, {
+    points: [
+      [835, 259],
+      [835, 515],
+    ],
+    extra: 'exitX=1;exitY=0.85;entryX=1;entryY=0.5;',
+  });
 
-  d.v('Installed by the user<br/>(winget / brew / apt).<br/>Not bundled with the app.', 1110, 180, 200, 60, S.note);
+  d.v(
+    'Installed by the user<br/>(winget / brew / apt).<br/>Not bundled with the app.',
+    1110,
+    180,
+    200,
+    60,
+    S.note,
+  );
   d.e([1110, 210], [1020, 220], '', S.noteLink);
   save(d, '10-deployment.drawio');
 }

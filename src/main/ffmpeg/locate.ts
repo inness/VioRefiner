@@ -51,7 +51,10 @@ export function fromPathEnv(deps: LocateDeps): string | null {
 }
 
 /** FR-01: settings → VT_FFMPEG_PATH → PATH → common install folders. */
-export function locateFfmpeg(customPath: string | null, deps: LocateDeps = defaultDeps()): LocateResult | null {
+export function locateFfmpeg(
+  customPath: string | null,
+  deps: LocateDeps = defaultDeps(),
+): LocateResult | null {
   if (customPath && deps.isFile(customPath)) return { ffmpegPath: customPath, source: 'settings' };
   const envPath = deps.env.VT_FFMPEG_PATH;
   if (envPath) {
@@ -71,7 +74,9 @@ export function locateFfmpeg(customPath: string | null, deps: LocateDeps = defau
 /** ffprobe next to ffmpeg, keeping the extension (ffmpeg.exe → ffprobe.exe, ffmpeg.js → ffprobe.js). */
 export function siblingProbeName(ffmpegPath: string): string {
   const base = basename(ffmpegPath);
-  const probeBase = /ffmpeg/i.test(base) ? base.replace(/ffmpeg/i, 'ffprobe') : `ffprobe${base.match(/\.[^.]+$/)?.[0] ?? ''}`;
+  const probeBase = /ffmpeg/i.test(base)
+    ? base.replace(/ffmpeg/i, 'ffprobe')
+    : `ffprobe${base.match(/\.[^.]+$/)?.[0] ?? ''}`;
   return join(dirname(ffmpegPath), probeBase);
 }
 

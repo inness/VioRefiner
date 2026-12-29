@@ -1,6 +1,15 @@
 import { existsSync, statSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
-import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeTheme, shell, type IpcMainInvokeEvent } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  clipboard,
+  dialog,
+  ipcMain,
+  nativeTheme,
+  shell,
+  type IpcMainInvokeEvent,
+} from 'electron';
 import type {
   ConversionJob,
   FfmpegStatus,
@@ -43,7 +52,14 @@ export function validateJob(v: unknown): ConversionJob | null {
   const preset = j.preset;
   if (preset !== 'small' && preset !== 'balanced' && preset !== 'high' && preset !== 'custom') return null;
   const overwrite = j.overwrite === 'overwrite' || j.overwrite === 'keep-both' ? j.overwrite : undefined;
-  return { input: j.input, trimStart: j.trimStart, trimEnd: j.trimEnd, options: j.options, preset, overwrite };
+  return {
+    input: j.input,
+    trimStart: j.trimStart,
+    trimEnd: j.trimEnd,
+    options: j.options,
+    preset,
+    overwrite,
+  };
 }
 
 export class IpcRouter {
@@ -137,7 +153,10 @@ export class IpcRouter {
     });
     this.handle(IPC.pickDir, async () => {
       const win = this.getWindow();
-      const opts: Electron.OpenDialogOptions = { title: 'Choose output folder', properties: ['openDirectory', 'createDirectory'] };
+      const opts: Electron.OpenDialogOptions = {
+        title: 'Choose output folder',
+        properties: ['openDirectory', 'createDirectory'],
+      };
       const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
       return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
     });
@@ -199,7 +218,10 @@ export class IpcRouter {
 
     let meta = this.videos.get(job.input);
     if (!meta) {
-      const probed = await probe(job.input, { ffmpegPath: status.ffmpegPath, ffprobePath: status.ffprobePath });
+      const probed = await probe(job.input, {
+        ffmpegPath: status.ffmpegPath,
+        ffprobePath: status.ffprobePath,
+      });
       if (!probed) return fail('PROBE_FAILED');
       meta = probed;
       this.videos.set(job.input, meta);

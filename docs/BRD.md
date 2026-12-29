@@ -23,32 +23,32 @@ Producing animated AVIF today requires knowing FFmpeg flags (`-c:v libaom-av1 -c
 
 ## 3. Business objectives
 
-| ID | Objective |
-|---|---|
+| ID   | Objective                                                                                             |
+| ---- | ----------------------------------------------------------------------------------------------------- |
 | BO-1 | Make MP4 → animated AVIF conversion possible in **3 clicks or fewer** without command-line knowledge. |
-| BO-2 | Reduce the weight of animated web assets produced by users by **≥ 70 %** compared with GIF. |
-| BO-3 | Provide a polished, trustworthy tool that can serve as a portfolio-grade open-source product. |
-| BO-4 | Keep the distribution small and license-clean by relying on the user's own FFmpeg install. |
+| BO-2 | Reduce the weight of animated web assets produced by users by **≥ 70 %** compared with GIF.           |
+| BO-3 | Provide a polished, trustworthy tool that can serve as a portfolio-grade open-source product.         |
+| BO-4 | Keep the distribution small and license-clean by relying on the user's own FFmpeg install.            |
 
 ## 4. Key performance indicators
 
-| KPI | Target |
-|---|---|
-| Time to first successful conversion (new user, FFmpeg installed) | < 60 s |
-| Conversion of a 10 s 1080p clip with "Balanced" preset on a mid-range PC (4-core, 2020+) | < 60 s with SVT-AV1 |
-| Output size vs. equivalent GIF | ≥ 70 % smaller |
-| Crash-free sessions | ≥ 99.5 % |
-| Accessibility | WCAG 2.1 AA, zero serious axe violations |
+| KPI                                                                                      | Target                                   |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Time to first successful conversion (new user, FFmpeg installed)                         | < 60 s                                   |
+| Conversion of a 10 s 1080p clip with "Balanced" preset on a mid-range PC (4-core, 2020+) | < 60 s with SVT-AV1                      |
+| Output size vs. equivalent GIF                                                           | ≥ 70 % smaller                           |
+| Crash-free sessions                                                                      | ≥ 99.5 %                                 |
+| Accessibility                                                                            | WCAG 2.1 AA, zero serious axe violations |
 
 ## 5. Stakeholders
 
-| Role | Interest |
-|---|---|
-| Product owner | Feature scope, priorities, acceptance |
-| End users | Fast, simple, reliable conversion |
-| Developer(s) | Maintainable architecture, testability |
-| QA | Automated test coverage (Playwright + Vitest) |
-| Open-source community | Clear docs, permissive license |
+| Role                  | Interest                                      |
+| --------------------- | --------------------------------------------- |
+| Product owner         | Feature scope, priorities, acceptance         |
+| End users             | Fast, simple, reliable conversion             |
+| Developer(s)          | Maintainable architecture, testability        |
+| QA                    | Automated test coverage (Playwright + Vitest) |
+| Open-source community | Clear docs, permissive license                |
 
 ## 6. Target users / personas
 
@@ -73,28 +73,28 @@ Producing animated AVIF today requires knowing FFmpeg flags (`-c:v libaom-av1 -c
 
 ### 7.2 Out of scope (v1.0) — roadmap
 
-| Version | Feature |
-|---|---|
-| v1.1 | Batch queue (multiple files), drag reordering |
-| v1.2 | Other outputs: animated WebP, GIF, still AVIF frame export |
-| v1.2 | Bundled FFmpeg build as an optional download |
-| v1.3 | Crop, speed change, reverse / boomerang |
-| v2.0 | Other input formats (MOV, WebM, MKV), CLI mode |
+| Version | Feature                                                    |
+| ------- | ---------------------------------------------------------- |
+| v1.1    | Batch queue (multiple files), drag reordering              |
+| v1.2    | Other outputs: animated WebP, GIF, still AVIF frame export |
+| v1.2    | Bundled FFmpeg build as an optional download               |
+| v1.3    | Crop, speed change, reverse / boomerang                    |
+| v2.0    | Other input formats (MOV, WebM, MKV), CLI mode             |
 
 ## 8. Business requirements
 
-| ID | Requirement | Priority |
-|---|---|---|
-| BR-01 | Users can convert an MP4 file to animated AVIF. | Must |
-| BR-02 | The application uses the user's system FFmpeg and guides the user when it is missing or unsuitable. | Must |
-| BR-03 | Users can choose quality via simple presets and optionally fine-tune advanced parameters. | Must |
-| BR-04 | Users can trim the clip before converting and preview it. | Must |
-| BR-05 | Users see progress, remaining time and can cancel at any time. | Must |
-| BR-06 | Users see the space saved and can open the result immediately. | Must |
-| BR-07 | The UI is modern, accessible and supports dark and light themes. | Must |
-| BR-08 | User preferences persist between sessions. | Should |
-| BR-09 | The application is distributed as an installer for Windows. | Should |
-| BR-10 | The product is covered by automated end-to-end tests. | Must |
+| ID    | Requirement                                                                                         | Priority |
+| ----- | --------------------------------------------------------------------------------------------------- | -------- |
+| BR-01 | Users can convert an MP4 file to animated AVIF.                                                     | Must     |
+| BR-02 | The application uses the user's system FFmpeg and guides the user when it is missing or unsuitable. | Must     |
+| BR-03 | Users can choose quality via simple presets and optionally fine-tune advanced parameters.           | Must     |
+| BR-04 | Users can trim the clip before converting and preview it.                                           | Must     |
+| BR-05 | Users see progress, remaining time and can cancel at any time.                                      | Must     |
+| BR-06 | Users see the space saved and can open the result immediately.                                      | Must     |
+| BR-07 | The UI is modern, accessible and supports dark and light themes.                                    | Must     |
+| BR-08 | User preferences persist between sessions.                                                          | Should   |
+| BR-09 | The application is distributed as an installer for Windows.                                         | Should   |
+| BR-10 | The product is covered by automated end-to-end tests.                                               | Must     |
 
 ## 9. Assumptions
 
@@ -110,13 +110,13 @@ Producing animated AVIF today requires knowing FFmpeg flags (`-c:v libaom-av1 -c
 
 ## 11. Risks and mitigations
 
-| Risk | Impact | Mitigation |
-|---|---|---|
-| FFmpeg not installed | User cannot convert | Onboarding card with install instructions per OS, "Locate ffmpeg…" and "Re-check". |
-| FFmpeg too old / no AV1 encoder | Conversion fails | Capability check at start-up; clear warning, convert disabled, guidance to upgrade. |
-| libaom is slow | Poor experience | Prefer SVT-AV1 when available; expose speed slider; show ETA. |
-| Large files / long clips | Long waits | Trimming, FPS and size reduction presets; cancel at any time. |
-| Partial output on cancel/crash | Corrupt files | Write to `*.avif.part`, rename on success, delete on failure. |
+| Risk                            | Impact              | Mitigation                                                                          |
+| ------------------------------- | ------------------- | ----------------------------------------------------------------------------------- |
+| FFmpeg not installed            | User cannot convert | Onboarding card with install instructions per OS, "Locate ffmpeg…" and "Re-check".  |
+| FFmpeg too old / no AV1 encoder | Conversion fails    | Capability check at start-up; clear warning, convert disabled, guidance to upgrade. |
+| libaom is slow                  | Poor experience     | Prefer SVT-AV1 when available; expose speed slider; show ETA.                       |
+| Large files / long clips        | Long waits          | Trimming, FPS and size reduction presets; cancel at any time.                       |
+| Partial output on cancel/crash  | Corrupt files       | Write to `*.avif.part`, rename on success, delete on failure.                       |
 
 ## 12. Success criteria / acceptance
 
@@ -126,10 +126,10 @@ Producing animated AVIF today requires knowing FFmpeg flags (`-c:v libaom-av1 -c
 
 ## 13. Glossary
 
-| Term | Meaning |
-|---|---|
-| AVIF | AV1 Image File Format, an image container that supports animation (image sequences). |
-| AV1 | Royalty-free video codec by AOMedia. |
-| CRF | Constant Rate Factor — quality target; lower = better quality, larger file. |
-| SVT-AV1 / libaom / rav1e | AV1 encoder implementations available in FFmpeg. |
-| ffprobe | FFmpeg companion tool used to read media metadata. |
+| Term                     | Meaning                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| AVIF                     | AV1 Image File Format, an image container that supports animation (image sequences). |
+| AV1                      | Royalty-free video codec by AOMedia.                                                 |
+| CRF                      | Constant Rate Factor — quality target; lower = better quality, larger file.          |
+| SVT-AV1 / libaom / rav1e | AV1 encoder implementations available in FFmpeg.                                     |
+| ffprobe                  | FFmpeg companion tool used to read media metadata.                                   |

@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ensureWritableDir, type DirFs } from '../../src/main/output';
 
-const eperm = () => Object.assign(new Error("EPERM: operation not permitted, mkdir 'D:\\'"), { code: 'EPERM' });
+const eperm = () =>
+  Object.assign(new Error("EPERM: operation not permitted, mkdir 'D:\\'"), { code: 'EPERM' });
 
 describe('ensureWritableDir', () => {
   it('UT-OUT-05 accepts an existing Windows drive root even though mkdir on it fails with EPERM', () => {

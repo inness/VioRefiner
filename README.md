@@ -25,11 +25,11 @@ Animated AVIF is typically **10–20× smaller than GIF** at better quality, and
 
 VioRefiner uses the FFmpeg installed on your computer. You need **FFmpeg 5.1 or newer** with at least one AV1 encoder (`libsvtav1`, `libaom-av1` or `librav1e`).
 
-| OS | Install |
-|---|---|
-| Windows | `winget install Gyan.FFmpeg` (or `choco install ffmpeg`) |
-| macOS | `brew install ffmpeg` |
-| Debian/Ubuntu | `sudo apt install ffmpeg` |
+| OS            | Install                                                  |
+| ------------- | -------------------------------------------------------- |
+| Windows       | `winget install Gyan.FFmpeg` (or `choco install ffmpeg`) |
+| macOS         | `brew install ffmpeg`                                    |
+| Debian/Ubuntu | `sudo apt install ffmpeg`                                |
 
 The app looks for FFmpeg in Settings first, then `VT_FFMPEG_PATH`, then `PATH`, then common install folders (WinGet links, `C:\ffmpeg\bin`, Homebrew, `/usr/bin`). If it can't find FFmpeg, it shows an install guide and a **Locate ffmpeg…** button.
 
@@ -42,15 +42,15 @@ npm run build        # production build into out/
 npm start            # run the production build
 ```
 
-| Script | What it does |
-|---|---|
-| `npm run typecheck` | TypeScript (main + renderer) |
-| `npm run lint` | ESLint |
-| `npm test` | Vitest unit tests |
-| `npm run test:coverage` | Unit tests with coverage (≥ 90 % lines enforced) |
-| `npm run test:e2e` | Build, then the Playwright end-to-end suite (uses a fake FFmpeg, so no install needed) |
-| `npm run test:real` | Build, then convert a real clip with the FFmpeg on your `PATH` (skipped if absent) |
-| `npm run dist` | Build installers into `release/<version>/` (Windows: NSIS setup + portable) |
+| Script                  | What it does                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `npm run typecheck`     | TypeScript (main + renderer)                                                           |
+| `npm run lint`          | ESLint                                                                                 |
+| `npm test`              | Vitest unit tests                                                                      |
+| `npm run test:coverage` | Unit tests with coverage (≥ 90 % lines enforced)                                       |
+| `npm run test:e2e`      | Build, then the Playwright end-to-end suite (uses a fake FFmpeg, so no install needed) |
+| `npm run test:real`     | Build, then convert a real clip with the FFmpeg on your `PATH` (skipped if absent)     |
+| `npm run dist`          | Build installers into `release/<version>/` (Windows: NSIS setup + portable)            |
 
 ### Project layout
 

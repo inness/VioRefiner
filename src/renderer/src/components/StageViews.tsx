@@ -48,7 +48,10 @@ export function ProgressView() {
             style={{ transition: 'stroke-dashoffset 300ms var(--ease-out)' }}
           />
         </svg>
-        <div className="tabular absolute inset-0 grid place-items-center text-3xl font-bold" data-testid="progress-percent">
+        <div
+          className="tabular absolute inset-0 grid place-items-center text-3xl font-bold"
+          data-testid="progress-percent"
+        >
           {Math.floor(pct)}%
         </div>
       </div>
@@ -61,15 +64,21 @@ export function ProgressView() {
         aria-label={t.progress.title}
         className="h-1.5 w-[360px] max-w-full overflow-hidden rounded-md bg-surface-2"
       >
-        <div className="bg-brand animate-brand-shift h-full bg-[length:200%_200%] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+        <div
+          className="bg-brand animate-brand-shift h-full bg-[length:200%_200%] transition-[width] duration-300"
+          style={{ width: `${pct}%` }}
+        />
       </div>
       <div className="tabular flex gap-4.5 text-[13px] text-muted">
         <span>
-          {t.progress.elapsed} <b className="font-semibold text-fg">{formatClock(progress?.elapsedSec ?? 0)}</b>
+          {t.progress.elapsed}{' '}
+          <b className="font-semibold text-fg">{formatClock(progress?.elapsedSec ?? 0)}</b>
         </span>
         <span>
           {t.progress.remaining}{' '}
-          <b className="font-semibold text-fg">{progress?.etaSec != null ? `~${formatClock(progress.etaSec)}` : '—'}</b>
+          <b className="font-semibold text-fg">
+            {progress?.etaSec != null ? `~${formatClock(progress.etaSec)}` : '—'}
+          </b>
         </span>
         <span>
           <b className="font-semibold text-fg">{progress ? Math.round(progress.fps) : 0}</b> {t.progress.fps}
@@ -97,14 +106,18 @@ export function ResultView() {
   // Never claim "−100%" for a non-empty file.
   const saved = result.outputSize > 0 ? Math.min(99, raw) : raw;
   const larger = saved < 0;
-  const outPct = result.inputSize > 0 ? Math.max(2, Math.min(100, (result.outputSize / result.inputSize) * 100)) : 100;
+  const outPct =
+    result.inputSize > 0 ? Math.max(2, Math.min(100, (result.outputSize / result.inputSize) * 100)) : 100;
   const fileName = result.output.split(/[\\/]/).pop();
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[1.1fr_1fr] gap-4.5" data-testid="result-view">
       <div className="checkerboard relative overflow-hidden rounded-[var(--radius-lg)] border border-line">
         {previewFailed ? (
-          <div className="absolute inset-0 grid place-items-center text-muted" data-testid="result-preview-fallback">
+          <div
+            className="absolute inset-0 grid place-items-center text-muted"
+            data-testid="result-preview-fallback"
+          >
             <div className="flex flex-col items-center gap-2 text-[13px]">
               <ImageOff size={28} strokeWidth={1.5} />
               {t.done.previewUnavailable}
@@ -131,7 +144,10 @@ export function ResultView() {
         </motion.div>
         <h2 className="m-0 text-xl font-semibold">{larger ? t.done.titleLarger : t.done.title}</h2>
         <div
-          className={cx('tabular text-[44px] leading-none font-bold', larger ? 'text-warning' : 'text-success')}
+          className={cx(
+            'tabular text-[44px] leading-none font-bold',
+            larger ? 'text-warning' : 'text-success',
+          )}
           data-testid="result-saved"
           data-larger={larger}
         >
@@ -179,7 +195,11 @@ export function ResultView() {
           >
             {t.done.showInFolder}
           </Button>
-          <Button icon={<ExternalLink size={16} />} onClick={() => window.vt.shell.open(result.output)} data-testid="open-file">
+          <Button
+            icon={<ExternalLink size={16} />}
+            onClick={() => window.vt.shell.open(result.output)}
+            data-testid="open-file"
+          >
             {t.done.open}
           </Button>
         </div>
@@ -209,7 +229,11 @@ export function ErrorView() {
   const folderError = error.code === 'OUTPUT_DIR_NOT_WRITABLE';
 
   return (
-    <Card className="m-auto flex w-[600px] max-w-full flex-col gap-3.5 p-6.5" data-testid="error-view" data-code={error.code}>
+    <Card
+      className="m-auto flex w-[600px] max-w-full flex-col gap-3.5 p-6.5"
+      data-testid="error-view"
+      data-code={error.code}
+    >
       <div className="grid size-11 place-items-center rounded-full bg-[color-mix(in_srgb,var(--danger)_16%,transparent)] text-danger">
         <AlertCircle size={22} />
       </div>
@@ -229,7 +253,13 @@ export function ErrorView() {
             data-testid="toggle-log"
           >
             <ChevronDown size={14} className={cx('transition-transform', !showLog && '-rotate-90')} />
-            {folderError ? (showLog ? t.error.hideDetails : t.error.details) : showLog ? t.error.hideLog : t.error.showLog}
+            {folderError
+              ? showLog
+                ? t.error.hideDetails
+                : t.error.details
+              : showLog
+                ? t.error.hideLog
+                : t.error.showLog}
           </button>
           {showLog && (
             <pre

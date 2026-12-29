@@ -32,7 +32,10 @@ export const nodeDirFs: DirFs = {
  * - Writability is proven with a real probe file. fs.access(W_OK) on Windows only checks the
  *   read-only attribute and ignores ACLs and Controlled Folder Access.
  */
-export function ensureWritableDir(dir: string, fsx: DirFs = nodeDirFs): { ok: true } | { ok: false; reason: string } {
+export function ensureWritableDir(
+  dir: string,
+  fsx: DirFs = nodeDirFs,
+): { ok: true } | { ok: false; reason: string } {
   try {
     if (!fsx.isDir(dir)) fsx.mkdir(dir);
     fsx.writeProbe(dir);
@@ -48,7 +51,10 @@ const pad = (n: number, w = 2) => String(n).padStart(w, '0');
 /** Replaces characters that are invalid in Windows/macOS/Linux file names. */
 export function sanitize(name: string): string {
   // eslint-disable-next-line no-control-regex
-  const cleaned = name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').replace(/[. ]+$/g, '').trim();
+  const cleaned = name
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_')
+    .replace(/[. ]+$/g, '')
+    .trim();
   return cleaned || 'output';
 }
 

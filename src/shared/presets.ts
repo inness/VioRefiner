@@ -2,7 +2,10 @@ import type { Capabilities, EncodeOptions, Encoder, PresetId } from './types';
 import { ENCODERS } from './types';
 
 /** Preset values — docs/SRS.md §6.3 */
-export const PRESETS: Record<Exclude<PresetId, 'custom'>, Pick<EncodeOptions, 'crf' | 'speed' | 'fps' | 'maxWidth'>> = {
+export const PRESETS: Record<
+  Exclude<PresetId, 'custom'>,
+  Pick<EncodeOptions, 'crf' | 'speed' | 'fps' | 'maxWidth'>
+> = {
   small: { crf: 42, speed: 7, fps: 15, maxWidth: 720 },
   balanced: { crf: 32, speed: 6, fps: 24, maxWidth: 1280 },
   high: { crf: 24, speed: 4, fps: null, maxWidth: null },
@@ -27,7 +30,12 @@ export function applyPreset(options: EncodeOptions, preset: Exclude<PresetId, 'c
 export function detectPreset(options: EncodeOptions): PresetId {
   for (const id of PRESET_ORDER) {
     const p = PRESETS[id];
-    if (p.crf === options.crf && p.speed === options.speed && p.fps === options.fps && p.maxWidth === options.maxWidth)
+    if (
+      p.crf === options.crf &&
+      p.speed === options.speed &&
+      p.fps === options.fps &&
+      p.maxWidth === options.maxWidth
+    )
       return id;
   }
   return 'custom';

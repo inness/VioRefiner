@@ -113,7 +113,8 @@ export const t = {
     tryAgain: 'Try again',
     back: 'Back',
     explanation: 'The encoder stopped with an error. The log below may contain details.',
-    folderExplanation: 'VioRefiner could not save into this folder. Choose another output folder in Settings, or check the folder permissions.',
+    folderExplanation:
+      'VioRefiner could not save into this folder. Choose another output folder in Settings, or check the folder permissions.',
     openSettings: 'Open settings',
     details: 'Show details',
     hideDetails: 'Hide details',

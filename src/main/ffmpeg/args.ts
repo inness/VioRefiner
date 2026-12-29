@@ -83,14 +83,22 @@ export function buildArgs(
   args.push('-i', job.input);
   const vf = filterGraph(job.options, meta);
   if (vf) args.push('-vf', vf);
-  args.push('-an', ...encoderArgs(job.options, outputWidth(job.options, meta.width)), '-pix_fmt', job.options.pixelFormat);
+  args.push(
+    '-an',
+    ...encoderArgs(job.options, outputWidth(job.options, meta.width)),
+    '-pix_fmt',
+    job.options.pixelFormat,
+  );
   if (job.options.loop === 'once' && caps.loopOption) args.push('-loop', '1');
   args.push('-f', 'avif', output);
   return args;
 }
 
 /** Duration of the encoded range in seconds (used for progress). */
-export function effectiveDuration(job: Pick<ConversionJob, 'trimStart' | 'trimEnd'>, duration: number): number {
+export function effectiveDuration(
+  job: Pick<ConversionJob, 'trimStart' | 'trimEnd'>,
+  duration: number,
+): number {
   const end = duration > 0 ? Math.min(duration, job.trimEnd) : job.trimEnd;
   return Math.max(0.1, end - Math.max(0, job.trimStart));
 }

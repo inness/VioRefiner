@@ -35,7 +35,10 @@ export interface Launched {
 /** Creates a placeholder MP4 (content is irrelevant to the fake ffprobe). */
 export function makeVideo(dir: string, name = 'sample.mp4', bytes = 512 * 1024): string {
   mkdirSync(dir, { recursive: true });
-  const ftyp = Buffer.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 2, 0, 0x69, 0x73, 0x6f, 0x6d, 0x6d, 0x70, 0x34, 0x31]);
+  const ftyp = Buffer.from([
+    0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 2, 0, 0x69, 0x73, 0x6f, 0x6d, 0x6d,
+    0x70, 0x34, 0x31,
+  ]);
   const p = join(dir, name);
   writeFileSync(p, Buffer.concat([ftyp, Buffer.alloc(bytes - ftyp.length, 0)]));
   return p;
@@ -85,7 +88,10 @@ export async function launchApp(opts: LaunchOptions = {}): Promise<Launched> {
     dirs: { root, userData, videos, out, log },
     consoleErrors,
     ffmpegCalls,
-    lastConversionArgs: () => ffmpegCalls().filter((a) => a.includes('-progress')).pop(),
+    lastConversionArgs: () =>
+      ffmpegCalls()
+        .filter((a) => a.includes('-progress'))
+        .pop(),
     close: () => app.close(),
   };
 }

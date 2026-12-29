@@ -6,7 +6,17 @@ import { ENCODERS, type Encoder, type PresetId } from '@shared/types';
 import { FPS_CHOICES, PRESET_ORDER, WIDTH_CHOICES } from '@shared/presets';
 import { SectionLabel, Segmented, Select, Slider, cx } from './ui';
 
-function Field({ label, children, value, htmlFor }: { label: string; children: ReactNode; value?: string; htmlFor?: string }) {
+function Field({
+  label,
+  children,
+  value,
+  htmlFor,
+}: {
+  label: string;
+  children: ReactNode;
+  value?: string;
+  htmlFor?: string;
+}) {
   return (
     <div className="mb-3.5 grid grid-cols-[96px_1fr_auto] items-center gap-2.5 text-[13px]">
       <label htmlFor={htmlFor}>{label}</label>
@@ -128,7 +138,9 @@ export function OptionsPanel() {
                 data-testid="opt-width"
                 value={String(options.maxWidth)}
                 disabled={busy}
-                onChange={(e) => setOption('maxWidth', e.target.value === 'null' ? null : Number(e.target.value))}
+                onChange={(e) =>
+                  setOption('maxWidth', e.target.value === 'null' ? null : Number(e.target.value))
+                }
               >
                 {WIDTH_CHOICES.map((v) => (
                   <option key={String(v)} value={String(v)}>

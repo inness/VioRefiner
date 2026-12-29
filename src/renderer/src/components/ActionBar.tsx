@@ -16,17 +16,25 @@ export function ActionBar() {
 
   return (
     <footer className="relative z-10 flex h-[72px] shrink-0 items-center gap-4 border-t border-line bg-glass px-5 backdrop-blur-xl">
-      <div className={cx('flex min-w-0 items-center gap-2 text-[13px] text-muted', converting && 'opacity-50')}>
+      <div
+        className={cx('flex min-w-0 items-center gap-2 text-[13px] text-muted', converting && 'opacity-50')}
+      >
         {outputPath && (
           <>
             <Folder size={18} strokeWidth={1.75} className="shrink-0" />
-            <b className="selectable truncate font-medium text-fg" data-testid="output-path" title={outputPath}>
+            <b
+              className="selectable truncate font-medium text-fg"
+              data-testid="output-path"
+              title={outputPath}
+            >
               {outputPath}
             </b>
           </>
         )}
       </div>
-      {video && <span className="hidden shrink-0 text-xs text-muted min-[1060px]:inline">· {t.action.audioNote}</span>}
+      {video && (
+        <span className="hidden shrink-0 text-xs text-muted min-[1060px]:inline">· {t.action.audioNote}</span>
+      )}
       <div className="flex-1" />
       {converting ? (
         <Button size="lg" onClick={() => void cancel()} icon={<X size={18} />} data-testid="cancel-button">

@@ -11,14 +11,29 @@ import {
   normalizeOptions,
   preferredEncoder,
 } from '../../src/shared/presets';
-import { codecLabel, formatBytes, formatClock, formatDuration, formatFps, formatTime, savedPercent } from '../../src/shared/format';
+import {
+  codecLabel,
+  formatBytes,
+  formatClock,
+  formatDuration,
+  formatFps,
+  formatTime,
+  savedPercent,
+} from '../../src/shared/format';
 import { appError, fail, ok } from '../../src/shared/errors';
 import { nextFreeName, resolveOutputPath, sanitize } from '../../src/main/output';
 import { DEFAULT_SETTINGS, SettingsStore, sanitizeSettings } from '../../src/main/settings';
 import type { Capabilities } from '../../src/shared/types';
 
 const caps = (c: Partial<Capabilities> = {}): Capabilities => ({
-  version: '7.1', major: 7, minor: 1, encoders: ['libsvtav1', 'libaom-av1'], avifMuxer: true, loopOption: true, hasProbe: true, ...c,
+  version: '7.1',
+  major: 7,
+  minor: 1,
+  encoders: ['libsvtav1', 'libaom-av1'],
+  avifMuxer: true,
+  loopOption: true,
+  hasProbe: true,
+  ...c,
 });
 
 describe('presets', () => {
@@ -41,11 +56,21 @@ describe('presets', () => {
   it('normalizes options against capabilities', () => {
     expect(preferredEncoder(['librav1e', 'libaom-av1'])).toBe('libaom-av1');
     expect(preferredEncoder([])).toBeNull();
-    expect(normalizeOptions({ ...DEFAULT_OPTIONS, crf: 80, speed: -1 }, null)).toMatchObject({ crf: 63, speed: 0 });
+    expect(normalizeOptions({ ...DEFAULT_OPTIONS, crf: 80, speed: -1 }, null)).toMatchObject({
+      crf: 63,
+      speed: 0,
+    });
     expect(normalizeOptions({ ...DEFAULT_OPTIONS, encoder: 'librav1e' }, caps()).encoder).toBe('libsvtav1');
-    expect(normalizeOptions({ ...DEFAULT_OPTIONS, loop: 'once' }, caps({ loopOption: false })).loop).toBe('infinite');
-    expect(normalizeOptions({ ...DEFAULT_OPTIONS, pixelFormat: 'yuv444p' }, caps()).pixelFormat).toBe('yuv420p');
-    expect(normalizeOptions({ ...DEFAULT_OPTIONS, encoder: 'libaom-av1', pixelFormat: 'yuv444p' }, caps()).pixelFormat).toBe('yuv444p');
+    expect(normalizeOptions({ ...DEFAULT_OPTIONS, loop: 'once' }, caps({ loopOption: false })).loop).toBe(
+      'infinite',
+    );
+    expect(normalizeOptions({ ...DEFAULT_OPTIONS, pixelFormat: 'yuv444p' }, caps()).pixelFormat).toBe(
+      'yuv420p',
+    );
+    expect(
+      normalizeOptions({ ...DEFAULT_OPTIONS, encoder: 'libaom-av1', pixelFormat: 'yuv444p' }, caps())
+        .pixelFormat,
+    ).toBe('yuv444p');
   });
 
   it('validates untrusted option objects', () => {
@@ -83,7 +108,10 @@ describe('format', () => {
 
   it('builds results and errors', () => {
     expect(ok(1)).toEqual({ ok: true, value: 1 });
-    expect(fail('BUSY')).toEqual({ ok: false, error: { code: 'BUSY', message: 'A conversion is already running.' } });
+    expect(fail('BUSY')).toEqual({
+      ok: false,
+      error: { code: 'BUSY', message: 'A conversion is already running.' },
+    });
     expect(appError('CONVERSION_FAILED', 'log')).toMatchObject({ log: 'log' });
   });
 });
@@ -93,15 +121,26 @@ describe('output naming', () => {
   const input = join('D:', 'Videos', 'clip.mp4');
 
   it('UT-OUT-01 substitutes tokens', () => {
-    const p = resolveOutputPath(input, { outputDir: null, filenamePattern: '{name}-{preset}-{date}-{time}' }, 'small', now);
+    const p = resolveOutputPath(
+      input,
+      { outputDir: null, filenamePattern: '{name}-{preset}-{date}-{time}' },
+      'small',
+      now,
+    );
     expect(p).toBe(join('D:', 'Videos', 'clip-small-20261126-090507.avif'));
-    expect(resolveOutputPath(input, { outputDir: null, filenamePattern: '' }, 'high', now)).toBe(join('D:', 'Videos', 'clip.avif'));
-    expect(resolveOutputPath(input, { outputDir: null, filenamePattern: '{name}.avif' }, 'high', now)).toBe(join('D:', 'Videos', 'clip.avif'));
+    expect(resolveOutputPath(input, { outputDir: null, filenamePattern: '' }, 'high', now)).toBe(
+      join('D:', 'Videos', 'clip.avif'),
+    );
+    expect(resolveOutputPath(input, { outputDir: null, filenamePattern: '{name}.avif' }, 'high', now)).toBe(
+      join('D:', 'Videos', 'clip.avif'),
+    );
   });
 
   it('UT-OUT-02 uses the source folder or a custom folder', () => {
     const out = join('E:', 'Out');
-    expect(resolveOutputPath(input, { outputDir: out, filenamePattern: '{name}' }, 'balanced', now)).toBe(join(out, 'clip.avif'));
+    expect(resolveOutputPath(input, { outputDir: out, filenamePattern: '{name}' }, 'balanced', now)).toBe(
+      join(out, 'clip.avif'),
+    );
   });
 
   it('UT-OUT-03 sanitizes invalid characters', () => {
@@ -132,7 +171,12 @@ describe('settings', () => {
     store.set({ theme: 'light', overwrite: 'keep-both', evil: 1, filenamePattern: '{name}-{preset}' });
     store.set({ theme: 'purple', lastOptions: { nope: true } });
     const saved = JSON.parse(readFileSync(file, 'utf8'));
-    expect(saved).toEqual({ ...DEFAULT_SETTINGS, theme: 'light', overwrite: 'keep-both', filenamePattern: '{name}-{preset}' });
+    expect(saved).toEqual({
+      ...DEFAULT_SETTINGS,
+      theme: 'light',
+      overwrite: 'keep-both',
+      filenamePattern: '{name}-{preset}',
+    });
     expect(new SettingsStore(file).get().theme).toBe('light');
     expect(sanitizeSettings('x')).toEqual({});
     expect(sanitizeSettings({ ffmpegPath: '  ', outputDir: 'D:/o', lastPreset: 'high' })).toEqual({

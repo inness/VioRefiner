@@ -13,7 +13,9 @@ import { Toaster } from './components/Toaster';
 
 function useEffectiveTheme(): 'light' | 'dark' {
   const mode = useApp((s) => s.settings?.theme ?? 'system');
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const fn = (e: MediaQueryListEvent) => setSystemDark(e.matches);
@@ -128,7 +130,10 @@ export function App() {
         <ConfirmOverwriteDialog />
         {fileInput.input}
         {over && phase !== 'converting' && (
-          <div className="pointer-events-none absolute inset-0 z-30 border-2 border-accent bg-accent-soft" aria-hidden />
+          <div
+            className="pointer-events-none absolute inset-0 z-30 border-2 border-accent bg-accent-soft"
+            aria-hidden
+          />
         )}
       </div>
     </MotionConfig>

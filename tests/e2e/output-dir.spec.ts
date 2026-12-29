@@ -62,7 +62,9 @@ test('E2E-18 an unwritable output folder explains the problem and offers Setting
   const view = page.getByTestId('error-view');
   await expect(view).toHaveAttribute('data-code', 'OUTPUT_DIR_NOT_WRITABLE');
   await expect(page.getByTestId('error-message')).toHaveText('Cannot write to the output folder.');
-  await expect(page.getByTestId('error-explanation')).toContainText('Choose another output folder in Settings');
+  await expect(page.getByTestId('error-explanation')).toContainText(
+    'Choose another output folder in Settings',
+  );
   await page.getByTestId('toggle-log').click();
   await expect(page.getByTestId('error-log')).toContainText(blocked);
 

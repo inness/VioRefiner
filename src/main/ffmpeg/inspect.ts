@@ -19,7 +19,8 @@ export function parseVersion(text: string): Version | null {
   const version = m[1];
   const rel = /^n?(\d+)\.(\d+)/.exec(version);
   if (rel) return { version, major: Number(rel[1]), minor: Number(rel[2]) };
-  if (/^(\d{4}-\d{2}-\d{2}|N-\d+)/.test(version) || /git/i.test(version)) return { version, major: 99, minor: 0 };
+  if (/^(\d{4}-\d{2}-\d{2}|N-\d+)/.test(version) || /git/i.test(version))
+    return { version, major: 99, minor: 0 };
   return { version, major: 0, minor: 0 };
 }
 

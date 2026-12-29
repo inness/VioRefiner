@@ -102,7 +102,13 @@ export const useApp = create<State & Actions>((set, get) => ({
       window.vt.app.info(),
     ]);
     const options = normalizeOptions(settings.lastOptions ?? DEFAULT_OPTIONS, status.capabilities);
-    set({ settings, status, appInfo, options, preset: settings.lastOptions ? detectPreset(options) : settings.lastPreset });
+    set({
+      settings,
+      status,
+      appInfo,
+      options,
+      preset: settings.lastOptions ? detectPreset(options) : settings.lastPreset,
+    });
     window.vt.convert.onProgress((progress) => {
       if (get().phase === 'converting') set({ progress });
     });
@@ -278,9 +284,19 @@ export const useApp = create<State & Actions>((set, get) => ({
 
 export function buildJob(s: Pick<State, 'video' | 'trim' | 'options' | 'preset'>): ConversionJob | null {
   if (!s.video) return null;
-  return { input: s.video.path, trimStart: s.trim.start, trimEnd: s.trim.end, options: s.options, preset: s.preset };
+  return {
+    input: s.video.path,
+    trimStart: s.trim.start,
+    trimEnd: s.trim.end,
+    options: s.options,
+    preset: s.preset,
+  };
 }
 
 export function canConvert(s: Pick<State, 'phase' | 'status' | 'video'>): boolean {
-  return s.status?.state === 'ok' && !!s.video && (s.phase === 'loaded' || s.phase === 'error' || s.phase === 'done');
+  return (
+    s.status?.state === 'ok' &&
+    !!s.video &&
+    (s.phase === 'loaded' || s.phase === 'error' || s.phase === 'done')
+  );
 }

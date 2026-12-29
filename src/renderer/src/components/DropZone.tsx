@@ -63,7 +63,9 @@ export function DropZone({ over }: { over: boolean }) {
       className={cx(
         'flex flex-1 flex-col items-center justify-center gap-3.5 rounded-[var(--radius-lg)] border-2 border-dashed text-center transition-all duration-200',
         'bg-[radial-gradient(ellipse_at_center,var(--accent-soft),transparent_70%)]',
-        over ? 'border-accent bg-accent-soft' : 'border-line hover:border-[color-mix(in_srgb,var(--accent)_60%,var(--border))]',
+        over
+          ? 'border-accent bg-accent-soft'
+          : 'border-line hover:border-[color-mix(in_srgb,var(--accent)_60%,var(--border))]',
       )}
     >
       <motion.div
@@ -72,7 +74,9 @@ export function DropZone({ over }: { over: boolean }) {
       >
         {loading ? <Loader2 size={32} className="animate-spin" /> : <FileVideo size={32} strokeWidth={1.5} />}
       </motion.div>
-      <h2 className="m-0 text-xl font-semibold">{loading ? t.drop.loading : over ? t.drop.release : t.drop.title}</h2>
+      <h2 className="m-0 text-xl font-semibold">
+        {loading ? t.drop.loading : over ? t.drop.release : t.drop.title}
+      </h2>
       {!loading && !over && (
         <p className="m-0 text-sm text-muted">
           {t.drop.or} <span className="font-semibold text-accent">{t.drop.browse}</span> ·{' '}

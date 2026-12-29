@@ -39,12 +39,21 @@ export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
   if (!video) return null;
   const m = video.meta;
   return (
-    <div className={cx('flex min-h-0 flex-1 flex-col gap-3.5 transition-opacity', dimmed && 'pointer-events-none opacity-40')}>
+    <div
+      className={cx(
+        'flex min-h-0 flex-1 flex-col gap-3.5 transition-opacity',
+        dimmed && 'pointer-events-none opacity-40',
+      )}
+    >
       <div className="flex items-center justify-between">
         <h3 className="m-0 truncate text-[15px] font-semibold" data-testid="video-name" title={video.path}>
           {video.name}
         </h3>
-        <button type="button" className="text-[13px] font-semibold text-accent hover:underline" onClick={() => void pickFile()}>
+        <button
+          type="button"
+          className="text-[13px] font-semibold text-accent hover:underline"
+          onClick={() => void pickFile()}
+        >
           {t.loaded.replace}
         </button>
       </div>
@@ -71,12 +80,18 @@ export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
           onPause={() => setPlaying(false)}
           onTimeUpdate={(e) => {
             const v = e.currentTarget;
-            if (v.currentTime >= trim.end - 0.03 || v.currentTime < trim.start - 0.2) v.currentTime = trim.start;
+            if (v.currentTime >= trim.end - 0.03 || v.currentTime < trim.start - 0.2)
+              v.currentTime = trim.start;
             setTime(v.currentTime);
           }}
         />
         <div className="absolute inset-x-3.5 bottom-3.5 flex items-center gap-2.5 rounded-xl bg-black/60 px-3 py-2 text-xs text-white opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-          <button type="button" aria-label={playing ? t.loaded.pause : t.loaded.play} onClick={toggle} className="grid size-6 place-items-center">
+          <button
+            type="button"
+            aria-label={playing ? t.loaded.pause : t.loaded.play}
+            onClick={toggle}
+            className="grid size-6 place-items-center"
+          >
             {playing ? <Pause size={16} fill="#fff" /> : <Play size={16} fill="#fff" />}
           </button>
           <span className="tabular">
@@ -111,7 +126,10 @@ export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
 
 function Chip({ children, testId }: { children: ReactNode; testId: string }) {
   return (
-    <span data-testid={testId} className="tabular rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs text-muted">
+    <span
+      data-testid={testId}
+      className="tabular rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs text-muted"
+    >
       {children}
     </span>
   );
@@ -165,7 +183,10 @@ function TrimTimeline(props: {
       </RSlider.Root>
       <div className="tabular flex items-center justify-between gap-3 text-xs text-muted">
         <span>
-          {t.loaded.start} <b className="font-semibold text-fg" data-testid="trim-start-label">{formatTime(start)}</b>
+          {t.loaded.start}{' '}
+          <b className="font-semibold text-fg" data-testid="trim-start-label">
+            {formatTime(start)}
+          </b>
         </span>
         <div className="flex items-center gap-1">
           <Button size="sm" variant="ghost" onClick={props.onSetStart}>
@@ -180,12 +201,21 @@ function TrimTimeline(props: {
           <Button size="sm" variant="ghost" onClick={props.onSetEnd}>
             {t.loaded.setEnd}
           </Button>
-          <Button size="sm" variant="ghost" onClick={props.onReset} aria-label={t.loaded.reset} title={t.loaded.reset}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={props.onReset}
+            aria-label={t.loaded.reset}
+            title={t.loaded.reset}
+          >
             <RotateCcw size={14} />
           </Button>
         </div>
         <span>
-          {t.loaded.end} <b className="font-semibold text-fg" data-testid="trim-end-label">{formatTime(end)}</b>
+          {t.loaded.end}{' '}
+          <b className="font-semibold text-fg" data-testid="trim-end-label">
+            {formatTime(end)}
+          </b>
         </span>
       </div>
     </Card>
