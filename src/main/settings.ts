@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Settings } from '@shared/types';
-import { isEncodeOptions } from '@shared/presets';
+import { isEncodeOptions, isPresetId } from '@shared/presets';
 
 export const DEFAULT_SETTINGS: Settings = {
   ffmpegPath: null,
@@ -27,13 +27,7 @@ export function sanitizeSettings(input: unknown): Partial<Settings> {
   if (o.overwrite === 'ask' || o.overwrite === 'overwrite' || o.overwrite === 'keep-both')
     out.overwrite = o.overwrite;
   if (o.theme === 'system' || o.theme === 'light' || o.theme === 'dark') out.theme = o.theme;
-  if (
-    o.lastPreset === 'small' ||
-    o.lastPreset === 'balanced' ||
-    o.lastPreset === 'high' ||
-    o.lastPreset === 'custom'
-  )
-    out.lastPreset = o.lastPreset;
+  if (isPresetId(o.lastPreset)) out.lastPreset = o.lastPreset;
   if ('lastOptions' in o) out.lastOptions = isEncodeOptions(o.lastOptions) ? o.lastOptions : null;
   return out;
 }

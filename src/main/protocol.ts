@@ -3,7 +3,7 @@ import { extname, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { protocol } from 'electron';
 
-export const MEDIA_SCHEME = 'vt-media';
+const MEDIA_SCHEME = 'vt-media';
 
 const MIME: Record<string, string> = {
   '.mp4': 'video/mp4',

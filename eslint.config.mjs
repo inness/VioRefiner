@@ -15,6 +15,7 @@ export default tseslint.config(
       'test-results/**',
       'docs/**',
       'tools/**',
+      'promo/**',
     ],
   },
   js.configs.recommended,

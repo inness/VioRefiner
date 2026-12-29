@@ -6,14 +6,23 @@ export interface ToolOutput {
   stderr: string;
 }
 
+let scriptToolsAllowed = true;
+
+/** Packaged builds call this: only real executables may be used as FFmpeg. */
+export function disallowScriptTools(): void {
+  scriptToolsAllowed = false;
+}
+
 /**
  * Spawns an FFmpeg-like tool without a shell.
  * Test seam (NFR-11): a `.js`/`.cjs`/`.mjs` path is executed with Electron's bundled Node
  * (ELECTRON_RUN_AS_NODE=1), so Playwright tests can use a deterministic fake FFmpeg.
+ * Packaged builds turn this off with disallowScriptTools().
  */
 export function spawnTool(bin: string, args: string[], extraEnv: NodeJS.ProcessEnv = {}): ChildProcess {
   const env = { ...process.env, ...extraEnv };
   if (/\.(c|m)?js$/i.test(bin)) {
+    if (!scriptToolsAllowed) throw new Error('Scripts cannot be used as FFmpeg.');
     return spawn(process.execPath, [bin, ...args], {
       env: { ...env, ELECTRON_RUN_AS_NODE: '1' },
       windowsHide: true,

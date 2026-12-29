@@ -7,8 +7,6 @@ playwright-report/
 test-results/
 blob-report/
 promo/
-tools/
-package-lock.json
 *.log
 .DS_Store
 Thumbs.db

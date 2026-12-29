@@ -36,6 +36,7 @@ const removeQuietly = (p: string) => {
 /** Runs one FFmpeg conversion at a time (FR-16 … FR-18). */
 export class Converter {
   private proc: ChildProcess | null = null;
+  private running: Promise<unknown> | null = null;
   private cancelled = false;
 
   isBusy(): boolean {
@@ -46,6 +47,12 @@ export class Converter {
     if (!this.proc) return;
     this.cancelled = true;
     this.proc.kill();
+  }
+
+  /** Cancels a running conversion and waits until its partial file is cleaned up. */
+  async stop(): Promise<void> {
+    this.cancel();
+    await this.running;
   }
 
   start(
@@ -64,7 +71,7 @@ export class Converter {
     let lastProgress: ConversionProgress | null = null;
     this.cancelled = false;
 
-    return new Promise((resolve) => {
+    const run = new Promise<Result<ConversionResult>>((resolve) => {
       let child: ChildProcess;
       try {
         child = spawnTool(ctx.ffmpegPath, args);
@@ -110,7 +117,7 @@ export class Converter {
           return;
         }
         try {
-          removeQuietly(ctx.output);
+          // Replaces an existing file in one step: if it fails, the old file is still there.
           renameSync(part, ctx.output);
           const outputSize = statSync(ctx.output).size;
           const elapsedSec = (Date.now() - started) / 1000;
@@ -133,5 +140,7 @@ export class Converter {
       child.on('error', (e) => finish(null, e));
       child.on('close', (code) => finish(code));
     });
+    this.running = run;
+    return run;
   }
 }

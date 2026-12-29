@@ -34,4 +34,13 @@ test('E2E-01 launches with title bar, drop zone and secure window settings', asy
   expect(await page.evaluate(() => typeof (globalThis as unknown as Win).vt.convert.start)).toBe('function');
 
   expect(l.consoleErrors).toEqual([]);
+
+  // The CSP from index.html is active: injected inline scripts do not run.
+  const injected = await page.evaluate(`(() => {
+    const s = document.createElement('script');
+    s.textContent = 'window.__injected = true';
+    document.head.append(s);
+    return window.__injected === true;
+  })()`);
+  expect(injected).toBe(false);
 });

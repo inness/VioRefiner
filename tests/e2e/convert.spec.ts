@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { importVideo, launchApp, makeVideo, type Launched } from './support/app';
 
@@ -93,4 +93,23 @@ test('E2E-10 FFmpeg failure shows error view with log', async () => {
 
   await page.getByTestId('error-back').click();
   await expect(page.getByTestId('app')).toHaveAttribute('data-phase', 'loaded');
+});
+
+test('E2E-19 closing the window during a conversion removes the partial file', async () => {
+  l = await launchApp({ mode: 'slow' });
+  const { page, app } = l;
+  await importVideo(page, makeVideo(l.dirs.videos));
+  // The fake FFmpeg writes its output only at the end, so stand in for the partial file.
+  writeFileSync(join(l.dirs.videos, 'sample.avif.part'), 'partial');
+  await page.getByTestId('convert-button').click();
+  await expect
+    .poll(async () => parseInt((await page.getByTestId('progress-percent').textContent()) ?? '0', 10))
+    .toBeGreaterThan(5);
+
+  const closed = app.waitForEvent('close');
+  await app.evaluate(({ BrowserWindow }) => {
+    setTimeout(() => BrowserWindow.getAllWindows()[0]?.close(), 50);
+  });
+  await closed;
+  expect(readdirSync(l.dirs.videos)).toEqual(['sample.mp4']);
 });

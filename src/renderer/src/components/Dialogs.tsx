@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { useApp } from '../store';
 import { t } from '../i18n/en';
+import { outputFileName } from '@shared/filename';
 import type { ExistingFileHandling, ThemeMode } from '@shared/types';
 import { Button, SectionLabel, Segmented, Select, cx } from './ui';
 
@@ -58,18 +59,6 @@ function Modal({
   );
 }
 
-function exampleName(pattern: string, preset: string, base = 'clip'): string {
-  const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const file = (pattern.trim() || '{name}')
-    .replace(/\{name\}/g, base)
-    .replace(/\{preset\}/g, preset)
-    .replace(/\{date\}/g, `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`)
-    .replace(/\{time\}/g, `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`)
-    .replace(/[<>:"/\\|?*]/g, '_');
-  return `${file}.avif`;
-}
-
 /** FR-05 / FR-21 / FR-22 settings dialog. */
 export function SettingsDialog() {
   const open = useApp((s) => s.settingsOpen);
@@ -87,6 +76,11 @@ export function SettingsDialog() {
   useEffect(() => {
     if (open) setPattern(settings?.filenamePattern ?? '{name}');
   }, [open, settings?.filenamePattern]);
+
+  const chooseDir = async () => {
+    const dir = await window.vt.dialog.pickOutputDir();
+    if (dir) await update({ outputDir: dir });
+  };
 
   if (!settings) return null;
   const caps = status?.capabilities;
@@ -161,10 +155,7 @@ export function SettingsDialog() {
                 name="outdir"
                 className="accent-[var(--accent)]"
                 checked={settings.outputDir !== null}
-                onChange={async () => {
-                  const dir = await window.vt.dialog.pickOutputDir();
-                  if (dir) void update({ outputDir: dir });
-                }}
+                onChange={() => void chooseDir()}
                 data-testid="settings-output-custom"
               />
               {t.settings.customFolder}
@@ -179,14 +170,7 @@ export function SettingsDialog() {
               </span>
             )}
             <div className="flex-1" />
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={async () => {
-                const dir = await window.vt.dialog.pickOutputDir();
-                if (dir) void update({ outputDir: dir });
-              }}
-            >
+            <Button size="sm" variant="ghost" onClick={() => void chooseDir()}>
               {t.settings.choose}
             </Button>
           </div>
@@ -225,7 +209,7 @@ export function SettingsDialog() {
         <div className="text-xs text-muted">
           {t.settings.tokens} · {t.settings.example}:{' '}
           <span className="text-fg" data-testid="settings-example">
-            {exampleName(pattern, preset, base)}
+            {outputFileName(pattern, base, preset)}
           </span>
         </div>
       </section>

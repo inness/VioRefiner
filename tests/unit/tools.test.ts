@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { inspect } from '../../src/main/ffmpeg/inspect';
 import { probe } from '../../src/main/ffmpeg/probe';
-import { runTool } from '../../src/main/ffmpeg/runner';
+import { disallowScriptTools, runTool } from '../../src/main/ffmpeg/runner';
 
 const FAKE = resolve(__dirname, '../fixtures/fake-ffmpeg/ffmpeg.js');
 const FAKE_PROBE = resolve(__dirname, '../fixtures/fake-ffmpeg/ffprobe.js');
@@ -73,5 +73,13 @@ describe('runTool()', () => {
   it('never rejects when the binary cannot be spawned', async () => {
     const r = await runTool(join(tmpdir(), 'missing-binary.exe'), ['-version']);
     expect(r.code).toBeNull();
+  });
+
+  // Keep last: the switch cannot be turned back on.
+  it('UT-RUN-01 refuses scripts once disallowed (packaged builds)', async () => {
+    expect((await runTool(FAKE, ['-version'])).code).toBe(0);
+    disallowScriptTools();
+    expect((await runTool(FAKE, ['-version'])).code).toBeNull();
+    expect(await inspect(FAKE, true)).toBeNull();
   });
 });

@@ -33,7 +33,7 @@
 
 Location: `tests/fixtures/fake-ffmpeg/ffmpeg.js` and `ffprobe.js` (plain CommonJS Node scripts).
 
-The app accepts a `.js` path as the FFmpeg binary (a test seam documented in NFR-11): it runs it with Electron's bundled Node via `ELECTRON_RUN_AS_NODE=1`. This means no shell, `.cmd` wrappers or real binaries are needed, and `kill()` works exactly as with real FFmpeg.
+The app accepts a `.js` path as the FFmpeg binary (a test seam documented in NFR-11): it runs it with Electron's bundled Node via `ELECTRON_RUN_AS_NODE=1`. This means no shell, `.cmd` wrappers or real binaries are needed, and `kill()` works exactly as with real FFmpeg. Packaged builds refuse script paths.
 
 Behaviour is controlled by environment variables passed from the test:
 
@@ -98,6 +98,16 @@ await app.evaluate(({ dialog }, file) => {
 | UT-OUT-03 | output   | Sanitises `<>:"/\|?*` and trims trailing dots/spaces                                                                                                                             |
 | UT-OUT-04 | output   | `nextFreeName` → `clip (1).avif`, `clip (2).avif`                                                                                                                                |
 | UT-OUT-05 | output   | `ensureWritableDir` accepts an existing drive root where `mkdir` fails with EPERM, creates missing folders, proves writability with a probe file and reports folder + error code |
+| UT-OUT-06 | filename | `$` sequences and `{tokens}` inside the video's own name are kept as they are                                                                                                    |
+| UT-CNV-01 | convert  | Replaces an existing file; progress ends at 100 %                                                                                                                                |
+| UT-CNV-02 | convert  | The existing file survives when the final rename fails                                                                                                                           |
+| UT-CNV-03 | convert  | `stop()` cancels, waits and removes the `.part` file; a second start returns `BUSY`                                                                                              |
+| UT-CNV-04 | convert  | A failed run returns the FFmpeg log                                                                                                                                              |
+| UT-RUN-01 | runner   | Scripts are refused as FFmpeg once disallowed (packaged builds)                                                                                                                  |
+| UT-MED-01 | protocol | `parseRange` handles full, open-ended, suffix and invalid ranges                                                                                                                 |
+| UT-MED-02 | protocol | `vt-media://` serves only allowed files (403 otherwise), including partial content                                                                                               |
+| UT-IPC-01 | ipc      | `validateJob` accepts valid jobs and drops unknown keys                                                                                                                          |
+| UT-IPC-02 | ipc      | `validateJob` rejects malformed jobs                                                                                                                                             |
 | UT-SET-01 | settings | Missing/corrupt file → defaults                                                                                                                                                  |
 | UT-SET-02 | settings | Partial patch merges and persists; unknown keys dropped                                                                                                                          |
 | UT-FMT-01 | format   | `formatBytes`, `formatTime` (mm:ss.s), `formatDuration`                                                                                                                          |
@@ -129,6 +139,7 @@ Page object: `tests/e2e/support/app.ts` (`launchApp(opts)` → `{ app, page, pat
 | E2E-15b | `a11y.spec.ts`         | axe on result and error views                                                            | No `serious`/`critical` violations                                                                                                                      |
 | E2E-17  | `output-dir.spec.ts`   | Output folder is a drive root (e.g. `D:\`); skipped when no drive root is writable       | Conversion succeeds; no probe file left behind (regression for the EPERM bug)                                                                           |
 | E2E-18  | `output-dir.spec.ts`   | Output folder is not writable                                                            | Error view with folder-specific explanation and the path in details; **Open settings** → choose another folder → **Try again** succeeds                 |
+| E2E-19  | `convert.spec.ts`      | Close the window during a conversion                                                     | App exits; no `.part` file left                                                                                                                         |
 | INT-01  | `real.spec.ts` `@real` | Real FFmpeg on PATH: generate a 2 s clip, convert with Small preset                      | Output exists, starts with `ftyp` brand `avis`, size > 0; skipped automatically if FFmpeg isn't found                                                   |
 
 ### 4.3 Release smoke test

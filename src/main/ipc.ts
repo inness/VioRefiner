@@ -1,5 +1,5 @@
 import { existsSync, statSync } from 'node:fs';
-import { basename, dirname, extname } from 'node:path';
+import { basename, dirname } from 'node:path';
 import {
   app,
   BrowserWindow,
@@ -21,7 +21,8 @@ import type {
 } from '@shared/types';
 import { IPC, SUPPORTED_INPUT_EXTENSIONS } from '@shared/types';
 import { fail, ok } from '@shared/errors';
-import { isEncodeOptions, normalizeOptions } from '@shared/presets';
+import { isSupportedInput } from '@shared/filename';
+import { isEncodeOptions, isPresetId, normalizeOptions } from '@shared/presets';
 import { locateFfmpeg, siblingProbe } from './ffmpeg/locate';
 import { evaluate, inspect } from './ffmpeg/inspect';
 import { probe } from './ffmpeg/probe';
@@ -39,9 +40,6 @@ const MISSING: FfmpegStatus = {
   issue: 'FFMPEG_NOT_FOUND',
 };
 
-const isSupportedInput = (p: string) =>
-  (SUPPORTED_INPUT_EXTENSIONS as readonly string[]).includes(extname(p).toLowerCase());
-
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 export function validateJob(v: unknown): ConversionJob | null {
@@ -49,15 +47,14 @@ export function validateJob(v: unknown): ConversionJob | null {
   const j = v as Record<string, unknown>;
   if (typeof j.input !== 'string' || !isNum(j.trimStart) || !isNum(j.trimEnd) || !isEncodeOptions(j.options))
     return null;
-  const preset = j.preset;
-  if (preset !== 'small' && preset !== 'balanced' && preset !== 'high' && preset !== 'custom') return null;
+  if (!isPresetId(j.preset)) return null;
   const overwrite = j.overwrite === 'overwrite' || j.overwrite === 'keep-both' ? j.overwrite : undefined;
   return {
     input: j.input,
     trimStart: j.trimStart,
     trimEnd: j.trimEnd,
     options: j.options,
-    preset,
+    preset: j.preset,
     overwrite,
   };
 }
@@ -109,19 +106,32 @@ export class IpcRouter {
     ipcMain.handle(channel, (_e: IpcMainInvokeEvent, ...args: unknown[]) => fn(...(args as A)));
   }
 
+  /** Shows a native open dialog; null when the user cancels. */
+  private async pickPath(opts: Electron.OpenDialogOptions): Promise<string | null> {
+    const win = this.getWindow();
+    const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
+    return r.canceled ? null : (r.filePaths[0] ?? null);
+  }
+
+  isConverting(): boolean {
+    return this.converter.isBusy();
+  }
+
+  stopConversion(): Promise<void> {
+    return this.converter.stop();
+  }
+
   register(): void {
     this.handle(IPC.ffmpegStatus, () => this.currentStatus());
     this.handle(IPC.ffmpegRecheck, () => this.refreshStatus());
     this.handle(IPC.ffmpegPick, async () => {
-      const win = this.getWindow();
-      const opts: Electron.OpenDialogOptions = {
+      const path = await this.pickPath({
         title: 'Locate FFmpeg',
         properties: ['openFile'],
         filters: process.platform === 'win32' ? [{ name: 'FFmpeg', extensions: ['exe'] }] : [],
-      };
-      const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
-      if (r.canceled || !r.filePaths[0]) return null;
-      this.settings.set({ ffmpegPath: r.filePaths[0] });
+      });
+      if (!path) return null;
+      this.settings.set({ ffmpegPath: path });
       return this.refreshStatus();
     });
     this.handle(IPC.ffmpegSetPath, (p: unknown) => {
@@ -129,16 +139,13 @@ export class IpcRouter {
       return this.refreshStatus();
     });
 
-    this.handle(IPC.filePick, async () => {
-      const win = this.getWindow();
-      const opts: Electron.OpenDialogOptions = {
+    this.handle(IPC.filePick, () =>
+      this.pickPath({
         title: 'Open video',
         properties: ['openFile'],
-        filters: [{ name: 'MP4 video', extensions: ['mp4', 'm4v'] }],
-      };
-      const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
-      return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
-    });
+        filters: [{ name: 'MP4 video', extensions: SUPPORTED_INPUT_EXTENSIONS.map((e) => e.slice(1)) }],
+      }),
+    );
     this.handle(IPC.fileLoad, (p: unknown) => this.loadFile(p));
 
     this.handle(IPC.resolveOutput, (j: unknown) => this.resolveOutput(j));
@@ -151,15 +158,9 @@ export class IpcRouter {
       nativeTheme.themeSource = s.theme;
       return s;
     });
-    this.handle(IPC.pickDir, async () => {
-      const win = this.getWindow();
-      const opts: Electron.OpenDialogOptions = {
-        title: 'Choose output folder',
-        properties: ['openDirectory', 'createDirectory'],
-      };
-      const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
-      return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
-    });
+    this.handle(IPC.pickDir, () =>
+      this.pickPath({ title: 'Choose output folder', properties: ['openDirectory', 'createDirectory'] }),
+    );
 
     this.handle(IPC.showInFolder, (p: unknown) => {
       if (typeof p === 'string' && this.outputs.has(p)) shell.showItemInFolder(p);

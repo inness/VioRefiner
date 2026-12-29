@@ -21,7 +21,8 @@ import {
   savedPercent,
 } from '../../src/shared/format';
 import { appError, fail, ok } from '../../src/shared/errors';
-import { nextFreeName, resolveOutputPath, sanitize } from '../../src/main/output';
+import { isSupportedInput, outputFileName, sanitize } from '../../src/shared/filename';
+import { nextFreeName, resolveOutputPath } from '../../src/main/output';
 import { DEFAULT_SETTINGS, SettingsStore, sanitizeSettings } from '../../src/main/settings';
 import type { Capabilities } from '../../src/shared/types';
 
@@ -147,6 +148,17 @@ describe('output naming', () => {
     expect(sanitize('a<b>c:d"e/f\\g|h?i*j')).toBe('a_b_c_d_e_f_g_h_i_j');
     expect(sanitize('name. . ')).toBe('name');
     expect(sanitize('   ')).toBe('output');
+  });
+
+  it('UT-OUT-06 keeps $ sequences and {tokens} from the video name as they are', () => {
+    for (const name of ['a$$b', 'cash $& more', "x$'y", 'take {date}', '{preset}'])
+      expect(outputFileName('{name}', name, 'small', now)).toBe(`${name}.avif`);
+  });
+
+  it('recognises supported inputs regardless of case', () => {
+    expect(isSupportedInput('D:/a.MP4')).toBe(true);
+    expect(isSupportedInput('D:/a.m4v')).toBe(true);
+    expect(isSupportedInput('D:/a.mp4.exe')).toBe(false);
   });
 
   it('UT-OUT-04 finds the next free "keep both" name', () => {

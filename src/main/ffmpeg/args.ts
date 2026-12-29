@@ -1,9 +1,9 @@
 import type { Capabilities, ConversionJob, EncodeOptions, VideoMeta } from '@shared/types';
+import { clampInt } from '@shared/math';
 
 /** Trim differences below this (seconds) are ignored. */
 const TRIM_EPSILON = 0.05;
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, Math.round(v)));
 const num = (v: number) => String(Math.round(v * 1000) / 1000);
 
 /** rav1e only parallelises across tiles: more tiles for wider frames (measured ~2.4× faster, +<1 % size). */
@@ -21,11 +21,11 @@ export function outputWidth(o: Pick<EncodeOptions, 'maxWidth'>, sourceWidth: num
 
 /** Encoder-specific arguments — docs/SRS.md §6.2. */
 export function encoderArgs(o: EncodeOptions, outWidth = 1280): string[] {
-  const crf = clamp(o.crf, 0, 63);
-  const speed = clamp(o.speed, 0, 10);
+  const crf = clampInt(o.crf, 0, 63);
+  const speed = clampInt(o.speed, 0, 10);
   switch (o.encoder) {
     case 'libsvtav1':
-      return ['-c:v', 'libsvtav1', '-crf', String(crf), '-preset', String(clamp(speed * 1.2, 0, 12))];
+      return ['-c:v', 'libsvtav1', '-crf', String(crf), '-preset', String(clampInt(speed * 1.2, 0, 12))];
     case 'libaom-av1':
       return [
         '-c:v',
@@ -35,7 +35,7 @@ export function encoderArgs(o: EncodeOptions, outWidth = 1280): string[] {
         '-b:v',
         '0',
         '-cpu-used',
-        String(clamp(speed * 0.8, 0, 8)),
+        String(clampInt(speed * 0.8, 0, 8)),
         '-row-mt',
         '1',
       ];
@@ -45,9 +45,9 @@ export function encoderArgs(o: EncodeOptions, outWidth = 1280): string[] {
         '-c:v',
         'librav1e',
         '-qp',
-        String(clamp((crf * 255) / 63, 0, 255)),
+        String(clampInt((crf * 255) / 63, 0, 255)),
         '-speed',
-        String(clamp(4 + speed * 0.6, 0, 10)),
+        String(clampInt(4 + speed * 0.6, 0, 10)),
         '-tiles',
         String(rav1eTiles(outWidth)),
       ];

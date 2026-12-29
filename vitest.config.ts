@@ -14,10 +14,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: [
-        'src/main/ffmpeg/args.ts',
-        'src/main/ffmpeg/progress.ts',
-        'src/main/ffmpeg/inspect.ts',
-        'src/main/ffmpeg/probe.ts',
+        'src/main/ffmpeg/**/*.ts',
+        'src/main/protocol.ts',
         'src/main/output.ts',
         'src/main/settings.ts',
         'src/shared/**/*.ts',

@@ -1,6 +1,7 @@
 import { mkdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import type { PresetId, Settings } from '@shared/types';
+import { outputFileName } from '@shared/filename';
 
 export interface DirFs {
   isDir(p: string): boolean;
@@ -46,19 +47,7 @@ export function ensureWritableDir(
   }
 }
 
-const pad = (n: number, w = 2) => String(n).padStart(w, '0');
-
-/** Replaces characters that are invalid in Windows/macOS/Linux file names. */
-export function sanitize(name: string): string {
-  // eslint-disable-next-line no-control-regex
-  const cleaned = name
-    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_')
-    .replace(/[. ]+$/g, '')
-    .trim();
-  return cleaned || 'output';
-}
-
-/** FR-14: output folder + filename pattern ({name} {preset} {date} {time}) + ".avif". */
+/** FR-14: output folder + file name built from the pattern. */
 export function resolveOutputPath(
   input: string,
   settings: Pick<Settings, 'outputDir' | 'filenamePattern'>,
@@ -66,17 +55,10 @@ export function resolveOutputPath(
   now: Date = new Date(),
 ): string {
   const name = basename(input, extname(input));
-  const date = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-  const time = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-  const pattern = settings.filenamePattern?.trim() || '{name}';
-  const file = pattern
-    .replace(/\{name\}/g, name)
-    .replace(/\{preset\}/g, preset)
-    .replace(/\{date\}/g, date)
-    .replace(/\{time\}/g, time)
-    .replace(/\.avif$/i, '');
-  const dir = settings.outputDir || dirname(input);
-  return join(dir, `${sanitize(file)}.avif`);
+  return join(
+    settings.outputDir || dirname(input),
+    outputFileName(settings.filenamePattern, name, preset, now),
+  );
 }
 
 /** FR-15 "keep both": clip.avif → clip (1).avif → clip (2).avif … */

@@ -3,7 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useApp } from './store';
 import { TitleBar } from './components/TitleBar';
 import { FfmpegBanner, FfmpegMissingCard } from './components/Ffmpeg';
-import { DropZone, useFileInput, useWindowDrop } from './components/DropZone';
+import { DropZone, HiddenFileInput, useWindowDrop } from './components/DropZone';
 import { VideoPreview } from './components/VideoPreview';
 import { OptionsPanel } from './components/OptionsPanel';
 import { ActionBar } from './components/ActionBar';
@@ -63,7 +63,6 @@ export function App() {
   const hasVideo = useApp((s) => s.video !== null);
   const pickFile = useApp((s) => s.pickFile);
   const theme = useEffectiveTheme();
-  const fileInput = useFileInput();
   const { over, handlers } = useWindowDrop();
   const [ready, setReady] = useState(false);
 
@@ -128,7 +127,7 @@ export function App() {
         <Toaster />
         <SettingsDialog />
         <ConfirmOverwriteDialog />
-        {fileInput.input}
+        <HiddenFileInput />
         {over && phase !== 'converting' && (
           <div
             className="pointer-events-none absolute inset-0 z-30 border-2 border-accent bg-accent-soft"

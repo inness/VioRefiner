@@ -17,6 +17,8 @@ test('E2E-11 custom folder, filename pattern and overwrite confirmation', async 
   await stubOpenDialog(app, l.dirs.out);
   await dialog.getByTestId('settings-output-custom').check();
   await expect(dialog.getByTestId('settings-output-dir')).toHaveText(l.dirs.out);
+  await dialog.getByTestId('settings-pattern').fill('{name}.avif');
+  await expect(dialog.getByTestId('settings-example')).toHaveText('sample.avif');
   await dialog.getByTestId('settings-pattern').fill('{name}-{preset}');
   await expect(dialog.getByTestId('settings-example')).toHaveText('sample-balanced.avif');
   await dialog.getByTestId('settings-done').click();

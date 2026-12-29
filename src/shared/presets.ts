@@ -1,5 +1,6 @@
 import type { Capabilities, EncodeOptions, Encoder, PresetId } from './types';
 import { ENCODERS } from './types';
+import { clampInt } from './math';
 
 /** Preset values — docs/SRS.md §6.3 */
 export const PRESETS: Record<
@@ -12,6 +13,9 @@ export const PRESETS: Record<
 };
 
 export const PRESET_ORDER: Exclude<PresetId, 'custom'>[] = ['small', 'balanced', 'high'];
+
+export const isPresetId = (v: unknown): v is PresetId =>
+  v === 'custom' || (PRESET_ORDER as unknown[]).includes(v);
 
 export const FPS_CHOICES: (number | null)[] = [null, 30, 24, 15, 10];
 export const WIDTH_CHOICES: (number | null)[] = [null, 1920, 1280, 720, 480];
@@ -46,14 +50,12 @@ export function preferredEncoder(available: readonly Encoder[]): Encoder | null 
   return ENCODERS.find((e) => available.includes(e)) ?? null;
 }
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, Math.round(v)));
-
 /** Normalises options against value ranges and the detected FFmpeg capabilities. */
 export function normalizeOptions(options: EncodeOptions, caps: Capabilities | null): EncodeOptions {
   const o: EncodeOptions = {
     ...options,
-    crf: clamp(options.crf, 0, 63),
-    speed: clamp(options.speed, 0, 10),
+    crf: clampInt(options.crf, 0, 63),
+    speed: clampInt(options.speed, 0, 10),
   };
   if (caps) {
     if (!caps.encoders.includes(o.encoder)) o.encoder = preferredEncoder(caps.encoders) ?? o.encoder;

@@ -4,10 +4,10 @@ import * as RSlider from '@radix-ui/react-slider';
 import { useApp } from '../store';
 import { t } from '../i18n/en';
 import { codecLabel, formatBytes, formatFps, formatTime } from '@shared/format';
-import { Button, Card, cx } from './ui';
+import { Button, Card } from './ui';
 
 /** FR-10 embedded player that loops inside the trim range. */
-export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
+export function VideoPreview() {
   const video = useApp((s) => s.video);
   const trim = useApp((s) => s.trim);
   const duration = useApp((s) => s.duration);
@@ -24,11 +24,6 @@ export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
     if (v.currentTime < trim.start || v.currentTime > trim.end) v.currentTime = trim.start;
   }, [trim.start, trim.end]);
 
-  useEffect(() => {
-    const v = ref.current;
-    if (v && dimmed) v.pause();
-  }, [dimmed]);
-
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
@@ -39,12 +34,7 @@ export function VideoPreview({ dimmed = false }: { dimmed?: boolean }) {
   if (!video) return null;
   const m = video.meta;
   return (
-    <div
-      className={cx(
-        'flex min-h-0 flex-1 flex-col gap-3.5 transition-opacity',
-        dimmed && 'pointer-events-none opacity-40',
-      )}
-    >
+    <div className="flex min-h-0 flex-1 flex-col gap-3.5">
       <div className="flex items-center justify-between">
         <h3 className="m-0 truncate text-[15px] font-semibold" data-testid="video-name" title={video.path}>
           {video.name}

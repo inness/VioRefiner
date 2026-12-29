@@ -11,7 +11,7 @@ import type {
   PresetId,
   Settings,
 } from '@shared/types';
-import { SUPPORTED_INPUT_EXTENSIONS } from '@shared/types';
+import { isSupportedInput } from '@shared/filename';
 import { DEFAULT_OPTIONS, applyPreset, detectPreset, normalizeOptions } from '@shared/presets';
 import { ERROR_MESSAGES } from '@shared/errors';
 import { t } from './i18n/en';
@@ -72,9 +72,6 @@ interface Actions {
 }
 
 let toastId = 0;
-
-export const isSupportedFile = (path: string) =>
-  (SUPPORTED_INPUT_EXTENSIONS as readonly string[]).some((ext) => path.toLowerCase().endsWith(ext));
 
 export const useApp = create<State & Actions>((set, get) => ({
   phase: 'empty',
@@ -142,7 +139,7 @@ export const useApp = create<State & Actions>((set, get) => ({
 
   async importPath(path) {
     if (get().phase === 'converting') return;
-    if (!isSupportedFile(path)) {
+    if (!isSupportedInput(path)) {
       get().toast(ERROR_MESSAGES.INPUT_UNSUPPORTED, 'error');
       return;
     }

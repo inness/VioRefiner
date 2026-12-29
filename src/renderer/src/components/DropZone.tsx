@@ -1,17 +1,15 @@
-import { useRef, useState, type DragEvent } from 'react';
+import { useState, type DragEvent } from 'react';
 import { FileVideo, Loader2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useApp } from '../store';
 import { t } from '../i18n/en';
 import { cx } from './ui';
 
-/** Hidden file input shared by the drop zone and tests (setInputFiles). */
-export function useFileInput() {
+/** Hidden file input used by tests (setInputFiles). */
+export function HiddenFileInput() {
   const importPath = useApp((s) => s.importPath);
-  const ref = useRef<HTMLInputElement>(null);
-  const input = (
+  return (
     <input
-      ref={ref}
       type="file"
       accept=".mp4,.m4v,video/mp4"
       className="hidden"
@@ -23,7 +21,6 @@ export function useFileInput() {
       }}
     />
   );
-  return { input, open: () => ref.current?.click() };
 }
 
 /** FR-07 drag & drop target for the whole window. */

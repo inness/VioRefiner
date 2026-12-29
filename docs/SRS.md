@@ -145,7 +145,7 @@ Priority: **M** = must, **S** = should.
 | NFR-08 | Maintainability | TypeScript strict, ESLint clean, pure functions for argument building and progress parsing with ≥ 90 % unit coverage.                                                                                                                                                |
 | NFR-09 | Privacy         | No telemetry, no network access.                                                                                                                                                                                                                                     |
 | NFR-10 | i18n-readiness  | All UI strings centralised in `src/renderer/i18n/en.ts`.                                                                                                                                                                                                             |
-| NFR-11 | Testability     | Test seams: `VT_FFMPEG_PATH` (may point to a `.js` fake run with Electron's Node), `VT_USER_DATA` (isolated settings), native dialogs stubbable from Playwright.                                                                                                     |
+| NFR-11 | Testability     | Test seams: `VT_FFMPEG_PATH` (in unpackaged builds it may point to a `.js` fake run with Electron's Node), `VT_USER_DATA` (isolated settings), native dialogs stubbable from Playwright.                                                                             |
 
 ---
 
@@ -295,34 +295,34 @@ Encoder, loop and pixel format are kept when switching presets.
 
 ## 7. Traceability matrix
 
-| Requirement                  | BR    | Test cases                                       |
-| ---------------------------- | ----- | ------------------------------------------------ |
-| FR-01 Locate FFmpeg          | BR-02 | UT-LOC-01..03, E2E-01, E2E-02                    |
-| FR-02 Capabilities           | BR-02 | UT-INS-01..05                                    |
-| FR-03 Missing onboarding     | BR-02 | E2E-02                                           |
-| FR-04 Unsupported build      | BR-02 | E2E-03, UT-INS-03..05                            |
-| FR-05 Custom path            | BR-02 | E2E-02, E2E-12                                   |
-| FR-06 Open dialog            | BR-01 | E2E-04, E2E-14                                   |
-| FR-07 Drag & drop            | BR-01 | E2E-05                                           |
-| FR-08 Input validation       | BR-01 | E2E-05                                           |
-| FR-09 Probe & metadata       | BR-01 | E2E-04, UT-PRB-01..02                            |
-| FR-10 Preview                | BR-04 | E2E-04                                           |
-| FR-11 Trim                   | BR-04 | E2E-07, UT-ARG-04                                |
-| FR-12 Presets                | BR-03 | E2E-06, UT-PRE-01..02                            |
-| FR-13 Advanced options       | BR-03 | E2E-06, UT-ARG-01..07                            |
-| FR-14 Output naming          | BR-01 | E2E-11, E2E-17, E2E-18, UT-OUT-01..03, UT-OUT-05 |
-| FR-15 Existing file handling | BR-01 | E2E-11, UT-OUT-04                                |
-| FR-16 Start conversion       | BR-01 | E2E-08, INT-01                                   |
-| FR-17 Progress               | BR-05 | E2E-08, UT-PRG-01..04                            |
-| FR-18 Cancel                 | BR-05 | E2E-09                                           |
-| FR-19 Result screen          | BR-06 | E2E-08                                           |
-| FR-20 Error screen           | BR-05 | E2E-10                                           |
-| FR-21 Settings persistence   | BR-08 | E2E-12, UT-SET-01..02                            |
-| FR-22 Theme                  | BR-07 | E2E-13                                           |
-| FR-23 Title bar              | BR-07 | E2E-01                                           |
-| FR-24 Shortcuts              | BR-07 | E2E-14                                           |
-| FR-25 Toasts                 | BR-07 | E2E-05, E2E-09                                   |
-| NFR-03 Security              | —     | E2E-01 (window prefs assertion)                  |
-| NFR-04 No partial files      | BR-05 | E2E-09, E2E-10                                   |
-| NFR-05 Accessibility         | BR-07 | E2E-15                                           |
-| NFR-08 Unit coverage         | BR-10 | `npm run test:coverage`                          |
+| Requirement                  | BR    | Test cases                                                                    |
+| ---------------------------- | ----- | ----------------------------------------------------------------------------- |
+| FR-01 Locate FFmpeg          | BR-02 | UT-LOC-01..03, E2E-01, E2E-02                                                 |
+| FR-02 Capabilities           | BR-02 | UT-INS-01..05                                                                 |
+| FR-03 Missing onboarding     | BR-02 | E2E-02                                                                        |
+| FR-04 Unsupported build      | BR-02 | E2E-03, UT-INS-03..05                                                         |
+| FR-05 Custom path            | BR-02 | E2E-02, E2E-12                                                                |
+| FR-06 Open dialog            | BR-01 | E2E-04, E2E-14                                                                |
+| FR-07 Drag & drop            | BR-01 | E2E-05                                                                        |
+| FR-08 Input validation       | BR-01 | E2E-05                                                                        |
+| FR-09 Probe & metadata       | BR-01 | E2E-04, UT-PRB-01..02                                                         |
+| FR-10 Preview                | BR-04 | E2E-04                                                                        |
+| FR-11 Trim                   | BR-04 | E2E-07, UT-ARG-04                                                             |
+| FR-12 Presets                | BR-03 | E2E-06, UT-PRE-01..02                                                         |
+| FR-13 Advanced options       | BR-03 | E2E-06, UT-ARG-01..07                                                         |
+| FR-14 Output naming          | BR-01 | E2E-11, E2E-17, E2E-18, UT-OUT-01..03, UT-OUT-05..06                          |
+| FR-15 Existing file handling | BR-01 | E2E-11, UT-OUT-04, UT-CNV-01..02                                              |
+| FR-16 Start conversion       | BR-01 | E2E-08, INT-01                                                                |
+| FR-17 Progress               | BR-05 | E2E-08, UT-PRG-01..04                                                         |
+| FR-18 Cancel                 | BR-05 | E2E-09                                                                        |
+| FR-19 Result screen          | BR-06 | E2E-08                                                                        |
+| FR-20 Error screen           | BR-05 | E2E-10                                                                        |
+| FR-21 Settings persistence   | BR-08 | E2E-12, UT-SET-01..02                                                         |
+| FR-22 Theme                  | BR-07 | E2E-13                                                                        |
+| FR-23 Title bar              | BR-07 | E2E-01                                                                        |
+| FR-24 Shortcuts              | BR-07 | E2E-14                                                                        |
+| FR-25 Toasts                 | BR-07 | E2E-05, E2E-09                                                                |
+| NFR-03 Security              | —     | E2E-01 (window prefs and CSP assertions), UT-RUN-01, UT-MED-02, UT-IPC-01..02 |
+| NFR-04 No partial files      | BR-05 | E2E-09, E2E-10, E2E-19, UT-CNV-03                                             |
+| NFR-05 Accessibility         | BR-07 | E2E-15                                                                        |
+| NFR-08 Unit coverage         | BR-10 | `npm run test:coverage`                                                       |

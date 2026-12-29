@@ -1,30 +1,20 @@
 import { join } from 'node:path';
 import { app, BrowserWindow, nativeTheme, session, shell } from 'electron';
 import { SettingsStore } from './settings';
-import { MediaProtocol, registerMediaScheme, MEDIA_SCHEME } from './protocol';
+import { MediaProtocol, registerMediaScheme } from './protocol';
 import { IpcRouter } from './ipc';
+import { disallowScriptTools } from './ffmpeg/runner';
 
 // NFR-11: isolated profile for tests / portable runs.
 if (process.env.VT_USER_DATA) app.setPath('userData', process.env.VT_USER_DATA);
+
+if (app.isPackaged) disallowScriptTools();
 
 registerMediaScheme();
 
 let mainWindow: BrowserWindow | null = null;
 
 const isDev = !app.isPackaged && !!process.env.ELECTRON_RENDERER_URL;
-
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${MEDIA_SCHEME}:`,
-  `media-src 'self' blob: ${MEDIA_SCHEME}:`,
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "frame-ancestors 'none'",
-].join('; ');
 
 function createWindow(settings: SettingsStore): BrowserWindow {
   const dark = nativeTheme.shouldUseDarkColors;
@@ -73,11 +63,6 @@ app.whenReady().then(() => {
   const settings = new SettingsStore(join(app.getPath('userData'), 'settings.json'));
   nativeTheme.themeSource = settings.get().theme;
 
-  if (!isDev) {
-    session.defaultSession.webRequest.onHeadersReceived((details, cb) => {
-      cb({ responseHeaders: { ...details.responseHeaders, 'Content-Security-Policy': [CSP] } });
-    });
-  }
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
 
   const media = new MediaProtocol();
@@ -89,6 +74,16 @@ app.whenReady().then(() => {
 
   mainWindow = createWindow(settings);
   mainWindow.on('closed', () => (mainWindow = null));
+
+  // Quitting during a conversion: stop FFmpeg and remove the partial file first.
+  let quitting = false;
+  app.on('before-quit', (e) => {
+    if (quitting || !router.isConverting()) return;
+    e.preventDefault();
+    quitting = true;
+    const timeout = new Promise((done) => setTimeout(done, 3000));
+    void Promise.race([router.stopConversion(), timeout]).finally(() => app.quit());
+  });
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
